@@ -4,7 +4,7 @@ import { type Metadata } from "next";
 import { type ReactNode } from "react";
 
 import { Header } from "~/app/_components/header";
-import ThemeProvider from "~/providers/theme-provider";
+import { ThemeProvider } from "~/providers";
 
 export const metadata: Metadata = {
   title: "9 Developers",

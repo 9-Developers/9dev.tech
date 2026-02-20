@@ -3,7 +3,7 @@
 import { ThemeProvider } from "next-themes";
 import { type ReactNode, useEffect, useState } from "react";
 
-export default function Provider({
+export function Provider({
   children,
 }: Readonly<{ children: ReactNode }>): ReactNode {
   const [mounted, setMounted] = useState(false);

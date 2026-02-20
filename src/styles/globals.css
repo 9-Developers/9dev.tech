@@ -22,34 +22,58 @@ body {
 
 header {
   @apply bg-ctp-mantle;
+  @apply flex;
+  @apply flex-row;
+  @apply gap-12;
+  @apply justify-between;
   @apply mb-8;
+  @apply px-[10%];
   @apply shadow-lg/30;
   @apply shadow-ctp-sky;
 }
 
-header h1 {
-  @apply leading-relaxed;
+header a {
   @apply text-center;
+  @apply text-ctp-text;
+  @apply hover:no-underline;
+}
+
+header h1 {
+  @apply leading-normal;
+  @apply mb-0;
 }
 
 nav {
   @apply flex;
   @apply flex-row;
   @apply font-semibold;
-  @apply mx-[10%];
-  @apply w-4/5;
+  @apply grow;
 }
 
-nav * {
+nav a {
+  @apply hover:bg-ctp-sky/20;
+  @apply flex;
   @apply flex-1;
-  @apply hover:bg-ctp-text/20;
+  @apply flex-col;
+  @apply justify-center;
   @apply leading-8;
   @apply rounded-lg;
-  @apply text-center;
 }
 
 .active {
-  @apply bg-ctp-text/20;
+  @apply bg-ctp-sky/20;
+}
+
+.settings {
+  @apply flex;
+  @apply flex-row;
+  @apply gap-4;
+}
+
+.settings a {
+  @apply flex;
+  @apply flex-col;
+  @apply justify-center;
 }
 
 /* ********************************** Main ********************************** */
@@ -57,6 +81,11 @@ nav * {
 main {
   @apply mx-[10%];
   @apply w-4/5;
+}
+
+a {
+  @apply text-ctp-sky;
+  @apply hover:underline;
 }
 
 h1,
@@ -71,7 +100,7 @@ h6 {
 }
 
 h1 {
-  @apply text-6xl;
+  @apply text-5xl;
 }
 
 h2 {
@@ -94,6 +123,67 @@ h6 {
   @apply text-lg;
 }
 
+hr {
+  @apply border-ctp-sky;
+  @apply my-4;
+}
+
 p {
   @apply mb-4;
+}
+
+select {
+  @apply cursor-pointer;
+}
+
+/* ******************************* Home page ******************************** */
+
+.about {
+  @apply divide-x;
+  @apply divide-dashed;
+  @apply divide-ctp-sky;
+  @apply flex;
+  @apply flex-row;
+  @apply justify-center;
+}
+
+.about-column {
+  @apply flex-1;
+  @apply px-4;
+}
+
+.about-column a {
+  @apply hover:bg-ctp-sky/20;
+  @apply flex;
+  @apply flex-row;
+  @apply gap-2;
+  @apply p-2;
+  @apply rounded-lg;
+  @apply text-ctp-text;
+  @apply hover:no-underline;
+}
+
+.projects {
+  @apply flex;
+  @apply flex-col;
+  @apply gap-4;
+}
+.project {
+  @apply bg-ctp-sky/10;
+  @apply justify-between;
+}
+
+.project h3 {
+  @apply flex-1;
+  @apply mb-0;
+  @apply text-center;
+}
+
+.project img {
+  @apply flex-1;
+}
+
+.project span {
+  @apply flex-4;
+  @apply text-end;
 }
