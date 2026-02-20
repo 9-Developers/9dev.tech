@@ -20,22 +20,16 @@ export function Header(): ReactNode {
           className={pathname.startsWith("/blog") ? "active" : ""}
           href="/blog"
         >
-          <div>
-            Blog
-          </div>
+          <div>Blog</div>
         </Link>
         <Link href="https://forum.9dev.tech">
-          <div>
-            Forum
-          </div>
+          <div>Forum</div>
         </Link>
         <Link
           className={pathname.startsWith("/projects") ? "active" : ""}
           href="/projects"
         >
-          <div>
-            Projects
-          </div>
+          <div>Projects</div>
         </Link>
       </nav>
 

@@ -5,7 +5,11 @@ export function ThemeSwitcher(): ReactNode {
   const { theme, setTheme } = useTheme();
 
   return (
-    <select name="theme" value={theme} onChange={(event) => setTheme(event.target.value)}>
+    <select
+      name="theme"
+      value={theme}
+      onChange={(event) => setTheme(event.target.value)}
+    >
       <option value="system">
         <span aria-hidden="true">💻</span>
         &nbsp;System

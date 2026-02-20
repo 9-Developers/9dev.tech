@@ -9,13 +9,13 @@ export default function HomePage(): ReactNode {
     <>
       <h1>About</h1>
 
-      <p>
-        Production ready open source software. /s
-      </p>
+      <p>Production ready open source software. /s</p>
 
       <p>
         All 9 Developers software is open source under the&nbsp;
-        <Link href="https://opensource.org/license/bsd-3-clause">BSD 3-Clause</Link>
+        <Link href="https://opensource.org/license/bsd-3-clause">
+          BSD 3-Clause
+        </Link>
         &nbsp;license.
       </p>
 
@@ -37,9 +37,7 @@ export default function HomePage(): ReactNode {
 
               <h3>9craft</h3>
 
-              <span>
-                A suite of Minecraft server (PaperMC) plugins.
-              </span>
+              <span>A suite of Minecraft server (PaperMC) plugins.</span>
             </Link>
 
             <Link className="project" href="/projects/ixibot">

@@ -1,5 +1,6 @@
 import "~/styles/globals.css";
 
+import { Analytics } from "@vercel/analytics/next";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 
@@ -23,6 +24,8 @@ export default function RootLayout({
 
           <main>{children}</main>
         </ThemeProvider>
+
+        <Analytics />
       </body>
     </html>
   );
