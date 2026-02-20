@@ -1,6 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
+@import "@catppuccin/tailwindcss/mocha.css";
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "Source Code Pro", monospace;
+  --font-sans:
+    "Noto Sans", ui-sans-serif, system-ui, sans-serif, "Noto Color Emoji",
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* ********************************** Body ********************************** */
+
+body {
+  @apply bg-ctp-base;
+  @apply min-h-screen;
+  @apply text-ctp-text;
+}
+
+/* ********************************* Header ********************************* */
+
+header {
+  @apply bg-ctp-mantle;
+  @apply mb-8;
+  @apply shadow-lg/30;
+  @apply shadow-ctp-sky;
+}
+
+header h1 {
+  @apply leading-relaxed;
+  @apply text-center;
+}
+
+nav {
+  @apply flex;
+  @apply flex-row;
+  @apply font-semibold;
+  @apply mx-[10%];
+  @apply w-4/5;
+}
+
+nav * {
+  @apply flex-1;
+  @apply hover:bg-ctp-text/20;
+  @apply leading-8;
+  @apply rounded-lg;
+  @apply text-center;
+}
+
+.active {
+  @apply bg-ctp-text/20;
+}
+
+/* ********************************** Main ********************************** */
+
+main {
+  @apply mx-[10%];
+  @apply w-4/5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-extrabold;
+  @apply mb-6;
+  @apply text-ctp-text;
+}
+
+h1 {
+  @apply text-6xl;
+}
+
+h2 {
+  @apply text-4xl;
+}
+
+h3 {
+  @apply text-3xl;
+}
+
+h4 {
+  @apply text-2xl;
+}
+
+h5 {
+  @apply text-xl;
+}
+
+h6 {
+  @apply text-lg;
+}
+
+p {
+  @apply mb-4;
 }

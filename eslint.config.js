@@ -1,4 +1,5 @@
 import { FlatCompat } from "@eslint/eslintrc";
+import pluginImport from "eslint-plugin-import";
 import tseslint from "typescript-eslint";
 
 const compat = new FlatCompat({
@@ -17,6 +18,9 @@ export default tseslint.config(
       ...tseslint.configs.recommendedTypeChecked,
       ...tseslint.configs.stylisticTypeChecked,
     ],
+    plugins: {
+      pluginImport,
+    },
     rules: {
       "@typescript-eslint/array-type": "off",
       "@typescript-eslint/consistent-type-definitions": "off",
@@ -32,6 +36,32 @@ export default tseslint.config(
       "@typescript-eslint/no-misused-promises": [
         "error",
         { checksVoidReturn: { attributes: false } },
+      ],
+      "import/order": [
+        "error",
+        {
+          alphabetize: {
+            order: "asc",
+            caseInsensitive: true,
+          },
+          groups: [
+            // Imports of builtins are first
+            "builtin",
+            // Then external imports
+            "external",
+            // Then internal imports
+            "internal",
+            // Then sibling and parent imports. They can be mingled together
+            ["sibling", "parent"],
+            // Then index file imports
+            "index",
+            // Then any arcane TypeScript imports
+            "object",
+            // Then the omitted imports: type, unknown
+          ],
+          named: true,
+          "newlines-between": "always",
+        },
       ],
     },
   },
