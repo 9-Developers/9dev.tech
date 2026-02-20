@@ -1,4 +1,5 @@
 import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig } from "eslint/config";
 import pluginImport from "eslint-plugin-import";
 import tseslint from "typescript-eslint";
 
@@ -6,9 +7,9 @@ const compat = new FlatCompat({
   baseDirectory: import.meta.dirname,
 });
 
-export default tseslint.config(
+export default defineConfig(
   {
-    ignores: [".next"],
+    ignores: [".next", "convex/_generated", "next-env.d.ts"],
   },
   ...compat.extends("next/core-web-vitals"),
   {
