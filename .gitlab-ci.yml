@@ -1,0 +1,17 @@
+include:
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+# Check job
+check:
+  before_script:
+    - npm install --global corepack@latest
+    - corepack enable pnpm
+
+  image: node:lts
+
+  script:
+    - pnpm run check
+
+  stage: test

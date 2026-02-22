@@ -17,3 +17,20 @@ and this project adheres to
 ### Fixed
 
 ### Removed
+
+## [0.2.0] - 2026-02-24
+
+### Added
+
+- GitLab pipeline
+- Blog page
+
+## [0.1.0] - 2026-02-20
+
+### Added
+
+- Header
+  - Title
+  - Navigation
+  - Settings
+- Home page

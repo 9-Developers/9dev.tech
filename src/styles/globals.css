@@ -14,6 +14,8 @@
 
 body {
   @apply bg-ctp-base;
+  @apply flex;
+  @apply flex-col;
   @apply min-h-screen;
   @apply text-ctp-text;
 }
@@ -33,9 +35,9 @@ header {
 }
 
 header a {
+  @apply hover:no-underline;
   @apply text-center;
   @apply text-ctp-text;
-  @apply hover:no-underline;
 }
 
 header h1 {
@@ -79,6 +81,9 @@ nav a {
 /* ********************************** Main ********************************** */
 
 main {
+  @apply flex;
+  @apply flex-col;
+  @apply grow;
   @apply mx-[10%];
   @apply w-4/5;
 }
@@ -96,7 +101,7 @@ h5,
 h6 {
   @apply font-extrabold;
   @apply mb-6;
-  @apply text-ctp-text;
+  @apply text-inherit;
 }
 
 h1 {
@@ -136,6 +141,21 @@ select {
   @apply cursor-pointer;
 }
 
+.loading {
+  @apply flex;
+  @apply grow;
+  @apply items-center;
+  @apply justify-center;
+}
+
+.loading svg {
+  @apply animate-spin;
+  @apply fill-ctp-sky;
+  @apply h-8;
+  @apply w-8;
+  @apply text-ctp-overlay0;
+}
+
 /* ******************************* Home page ******************************** */
 
 .about {
@@ -159,8 +179,6 @@ select {
   @apply gap-2;
   @apply p-2;
   @apply rounded-lg;
-  @apply text-ctp-text;
-  @apply hover:no-underline;
 }
 
 .projects {
@@ -186,4 +204,34 @@ select {
 .project span {
   @apply flex-4;
   @apply text-end;
+}
+
+/* ******************************* Blog page ******************************** */
+
+.metadata {
+  @apply gap-x-2;
+  @apply grid;
+  @apply grid-cols-[max-content_1fr];
+  @apply mb-8;
+  @apply text-sm;
+}
+
+.posts {
+  @apply gap-4;
+  @apply grid;
+  @apply grid-cols-2;
+}
+
+.preview {
+  @apply bg-ctp-sky/20;
+  @apply flex;
+  @apply flex-col;
+  @apply grow;
+  @apply rounded-lg;
+  @apply p-4;
+}
+
+.preview .metadata {
+  @apply mb-0;
+  @apply mt-auto;
 }

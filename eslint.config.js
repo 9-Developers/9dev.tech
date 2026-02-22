@@ -9,7 +9,7 @@ const compat = new FlatCompat({
 
 export default defineConfig(
   {
-    ignores: [".next", "convex/_generated", "next-env.d.ts"],
+    ignores: [".next", "next-env.d.ts", "src/convex/_generated"],
   },
   ...compat.extends("next/core-web-vitals"),
   {

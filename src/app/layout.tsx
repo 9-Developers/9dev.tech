@@ -1,11 +1,12 @@
 import "~/styles/globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { type Metadata } from "next";
 import { type ReactNode } from "react";
 
 import { Header } from "~/app/_components/header";
-import { ThemeProvider } from "~/providers";
+import { ConvexClientProvider, ThemeProvider } from "~/providers";
 
 export const metadata: Metadata = {
   title: "9 Developers",
@@ -22,10 +23,13 @@ export default function RootLayout({
         <ThemeProvider>
           <Header />
 
-          <main>{children}</main>
+          <main>
+            <ConvexClientProvider>{children}</ConvexClientProvider>
+          </main>
         </ThemeProvider>
 
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
