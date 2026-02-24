@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@t3-oss/env-nextjs':
-        specifier: ^0.12.0
+        specifier: 0.12.0
         version: 0.12.0(typescript@5.9.3)(zod@3.25.76)
       '@vercel/analytics':
         specifier: 1.6.1
@@ -21,16 +21,16 @@ importers:
         specifier: 1.32.0
         version: 1.32.0(react@19.2.4)
       next:
-        specifier: ^15.5.12
+        specifier: 15.5.12
         version: 15.5.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       next-themes:
         specifier: 0.4.6
         version: 0.4.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       react:
-        specifier: ^19.2.4
+        specifier: 19.2.4
         version: 19.2.4
       react-dom:
-        specifier: ^19.2.4
+        specifier: 19.2.4
         version: 19.2.4(react@19.2.4)
       react-markdown:
         specifier: 10.1.0
@@ -39,53 +39,53 @@ importers:
         specifier: 7.0.0
         version: 7.0.0
       zod:
-        specifier: ^3.25.76
+        specifier: 3.25.76
         version: 3.25.76
     devDependencies:
       '@catppuccin/tailwindcss':
         specifier: 1.0.0
         version: 1.0.0
       '@eslint/eslintrc':
-        specifier: ^3.3.4
+        specifier: 3.3.4
         version: 3.3.4
       '@tailwindcss/postcss':
-        specifier: ^4.2.1
+        specifier: 4.2.1
         version: 4.2.1
       '@types/node':
-        specifier: ^20.19.33
+        specifier: 20.19.33
         version: 20.19.33
       '@types/react':
-        specifier: ^19.2.14
+        specifier: 19.2.14
         version: 19.2.14
       '@types/react-dom':
-        specifier: ^19.2.3
+        specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.14)
       eslint:
-        specifier: ^9.39.3
+        specifier: 9.39.3
         version: 9.39.3(jiti@2.6.1)
       eslint-config-next:
-        specifier: ^15.5.12
+        specifier: 15.5.12
         version: 15.5.12(eslint@9.39.3(jiti@2.6.1))(typescript@5.9.3)
       eslint-plugin-import:
         specifier: 2.32.0
         version: 2.32.0(@typescript-eslint/parser@8.56.1(eslint@9.39.3(jiti@2.6.1))(typescript@5.9.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.3(jiti@2.6.1))
       postcss:
-        specifier: ^8.5.6
+        specifier: 8.5.6
         version: 8.5.6
       prettier:
-        specifier: ^3.8.1
+        specifier: 3.8.1
         version: 3.8.1
       prettier-plugin-tailwindcss:
-        specifier: ^0.6.14
+        specifier: 0.6.14
         version: 0.6.14(prettier@3.8.1)
       tailwindcss:
-        specifier: ^4.2.1
+        specifier: 4.2.1
         version: 4.2.1
       typescript:
-        specifier: ^5.9.3
+        specifier: 5.9.3
         version: 5.9.3
       typescript-eslint:
-        specifier: ^8.56.1
+        specifier: 8.56.1
         version: 8.56.1(eslint@9.39.3(jiti@2.6.1))(typescript@5.9.3)
 
 packages:
