@@ -35,9 +35,7 @@ header {
 }
 
 header a {
-  @apply hover:no-underline;
   @apply text-center;
-  @apply text-ctp-text;
 }
 
 header h1 {
@@ -99,32 +97,41 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-extrabold;
-  @apply mb-6;
   @apply text-inherit;
 }
 
 h1 {
+  @apply font-extrabold;
+  @apply mb-4;
   @apply text-5xl;
 }
 
 h2 {
-  @apply text-4xl;
-}
-
-h3 {
+  @apply font-extrabold;
+  @apply mb-3;
   @apply text-3xl;
 }
 
-h4 {
-  @apply text-2xl;
-}
-
-h5 {
+h3 {
+  @apply font-bold;
+  @apply mb-2;
   @apply text-xl;
 }
 
+h4 {
+  @apply font-bold;
+  @apply mb-1;
+  @apply text-lg;
+}
+
+h5 {
+  @apply font-semibold;
+  @apply mb-1;
+  @apply text-lg;
+}
+
 h6 {
+  @apply mb-1;
   @apply text-lg;
 }
 
@@ -156,6 +163,12 @@ select {
   @apply text-ctp-overlay0;
 }
 
+.no-link-format,
+.no-link-format a {
+  @apply hover:no-underline;
+  @apply text-ctp-text;
+}
+
 /* ******************************* Home page ******************************** */
 
 .about {
@@ -173,43 +186,54 @@ select {
 }
 
 .about-column a {
-  @apply hover:bg-ctp-sky/20;
+  @apply hover:bg-ctp-sky/30;
   @apply flex;
   @apply flex-row;
   @apply gap-2;
-  @apply hover:no-underline;
   @apply p-2;
   @apply rounded-lg;
-  @apply text-ctp-text;
 }
 
-.projects {
+.about-projects {
   @apply flex;
   @apply flex-col;
   @apply gap-4;
 }
 
-.project {
-  @apply bg-ctp-sky/10;
-  @apply justify-between;
+/* *************************** Blog/project page **************************** */
+
+.content-cell {
+  @apply bg-ctp-sky/20;
+  @apply flex;
+  @apply grow;
+  @apply rounded-lg;
+  @apply p-4;
 }
 
-.project h3 {
-  @apply flex-1;
+.content-cell .metadata {
   @apply mb-0;
-  @apply text-center;
+  @apply mt-auto;
 }
 
-.project img {
-  @apply flex-1;
+.content-grid {
+  @apply gap-4;
+  @apply grid;
+  @apply grid-cols-2;
 }
 
-.project span {
-  @apply flex-4;
-  @apply text-end;
+.link {
+  @apply flex;
+  @apply flex-row;
+  @apply gap-2;
+  @apply mb-2;
 }
 
-/* ******************************* Blog page ******************************** */
+.links {
+  @apply flex;
+  @apply flex-row;
+  @apply gap-4;
+  @apply mb-4;
+}
 
 .metadata {
   @apply gap-x-2;
@@ -219,22 +243,29 @@ select {
   @apply text-sm;
 }
 
-.posts {
-  @apply gap-4;
-  @apply grid;
-  @apply grid-cols-2;
-}
-
-.preview {
+.project {
   @apply bg-ctp-sky/20;
-  @apply flex;
-  @apply flex-col;
-  @apply grow;
-  @apply rounded-lg;
-  @apply p-4;
+  @apply hover:bg-ctp-sky/30;
+  @apply flex-row;
+  @apply gap-2;
+  @apply items-center;
+  @apply justify-between;
 }
 
-.preview .metadata {
+.project div {
+  @apply flex-1;
+}
+
+.project h3 {
+  @apply flex-1;
   @apply mb-0;
-  @apply mt-auto;
+}
+
+.project img {
+  @apply mx-auto;
+}
+
+.project span {
+  @apply flex-4;
+  @apply text-end;
 }

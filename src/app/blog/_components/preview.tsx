@@ -4,7 +4,7 @@ import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
 import { Metadata } from "~/app/blog/_components";
-import type { Doc } from "~/convex/_generated/dataModel";
+import { type Doc } from "~/convex/_generated/dataModel";
 
 export function Preview({
   authors,
@@ -24,7 +24,7 @@ export function Preview({
   updatedAt: number | null;
 }>): ReactNode {
   return (
-    <div className="preview">
+    <div className="content-cell flex-col">
       <Link href={`/blog/${slug}`}>
         <h3>{title}</h3>
       </Link>

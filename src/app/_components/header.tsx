@@ -10,7 +10,7 @@ export function Header(): ReactNode {
   const pathname = usePathname();
 
   return (
-    <header>
+    <header className="no-link-format">
       <Link href="/">
         <h1>9 Developers</h1>
       </Link>
@@ -26,8 +26,8 @@ export function Header(): ReactNode {
           <div>Forum</div>
         </Link>
         <Link
-          className={pathname.startsWith("/projects") ? "active" : ""}
-          href="/projects"
+          className={pathname.startsWith("/project") ? "active" : ""}
+          href="/project"
         >
           <div>Projects</div>
         </Link>

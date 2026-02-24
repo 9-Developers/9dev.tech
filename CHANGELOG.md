@@ -18,6 +18,20 @@ and this project adheres to
 
 ### Removed
 
+## [0.3.0] - 2026-02-25
+
+### Added
+
+- Valorant Randomizer project
+- Projects page
+- 9craft page
+- Ixibot page
+- Valorant Randomizer page
+
+### Changed
+
+- Changed /projects to /project
+
 ## [0.2.0] - 2026-02-24
 
 ### Added

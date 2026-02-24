@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 
-export function GitlabLogo(): ReactNode {
+export function GitLabIcon(): ReactNode {
   return (
     <svg
       fill="currentColor"

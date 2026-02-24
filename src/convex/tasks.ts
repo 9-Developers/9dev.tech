@@ -1,7 +1,7 @@
 import { v } from "convex/values";
 
-import type { Doc } from "./_generated/dataModel.js";
-import { query } from "./_generated/server.js";
+import type { Doc } from "~/convex/_generated/dataModel";
+import { query } from "~/convex/_generated/server";
 
 export const getPost = query({
   args: {

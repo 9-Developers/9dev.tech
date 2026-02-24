@@ -1,7 +1,6 @@
 # TODO
 
-- [ ] Author pages
-- [ ] Project pages
-  - [ ] Rename projects to project
-- [ ] Tag pages
-- [ ] Tag searching
+- Author pages
+  - Link icon components
+- Tag pages
+- Tag searching

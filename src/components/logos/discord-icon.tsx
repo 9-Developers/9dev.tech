@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 
-export function DiscordLogo(): ReactNode {
+export function DiscordIcon(): ReactNode {
   return (
     <svg
       fill="currentColor"

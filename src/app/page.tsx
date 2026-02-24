@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DiscordLogo, GitlabLogo } from "~/app/_components";
+import { DiscordIcon, GitLabIcon } from "~/components";
+
+import { Project } from "./_components";
 
 export default function HomePage(): ReactNode {
   return (
@@ -13,7 +14,10 @@ export default function HomePage(): ReactNode {
 
       <p>
         All 9 Developers software is open source under the&nbsp;
-        <Link href="https://opensource.org/license/bsd-3-clause">
+        <Link
+          href="https://opensource.org/license/bsd-3-clause"
+          target="_blank"
+        >
           BSD 3-Clause
         </Link>
         &nbsp;license.
@@ -21,40 +25,26 @@ export default function HomePage(): ReactNode {
 
       <hr />
 
-      <div className="about">
+      <div className="about no-link-format">
         <div className="about-column">
           <h2 className="text-end">Projects</h2>
 
-          <div className="projects">
-            <Link className="project" href="/projects/9craft">
-              <Image
-                src="/images/9craft Logo.png"
-                alt="9craft"
-                style={{ objectFit: "contain" }}
-                width={64}
-                height={64}
-              />
-
-              <h3>9craft</h3>
-
-              <span>A suite of Minecraft server (PaperMC) plugins.</span>
-            </Link>
-
-            <Link className="project" href="/projects/ixibot">
-              <Image
-                src="/images/Ixibot Logo.png"
-                alt="Ixibot"
-                style={{ objectFit: "contain" }}
-                width={64}
-                height={64}
-              />
-
-              <h3>Ixibot</h3>
-
-              <span>
-                A self-hosted bot for Twitch and Discord, YouTube, and Twitter.
-              </span>
-            </Link>
+          <div className="about-projects">
+            <Project
+              description="A suite of Minecraft server (PaperMC) plugins."
+              name="9craft"
+              slug="9craft"
+            />
+            <Project
+              description="A self-hosted bot for Twitch and Discord, YouTube, and Twitter."
+              name="Ixibot"
+              slug="ixibot"
+            />
+            <Project
+              description="Valorant agent and weapon randomizer."
+              name="Valorant Randomizer"
+              slug="valorant-randomizer"
+            />
           </div>
         </div>
 
@@ -62,12 +52,12 @@ export default function HomePage(): ReactNode {
           <h2>Links</h2>
 
           <Link href="https://discord.gg/KTgshSbEUU" target="_blank">
-            <DiscordLogo />
+            <DiscordIcon />
             <span>Discord</span>
           </Link>
 
           <Link href="https://gitlab.com/9developers" target="_blank">
-            <GitlabLogo />
+            <GitLabIcon />
             <span>GitLab</span>
           </Link>
         </div>
