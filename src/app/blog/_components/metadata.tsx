@@ -25,7 +25,14 @@ export function Metadata({
     <div className="metadata">
       <div>Authors:</div>
 
-      <div>{authors.map((author, index) => [index > 0 && ", ", <Link key={author?._id} href={`/author/${author?.slug}`}>{author?.name}</Link>])}</div>
+      <div>
+        {authors.map((author, index) => [
+          index > 0 && ", ",
+          <Link key={author?._id} href={`/author/${author?.slug}`}>
+            {author?.name}
+          </Link>,
+        ])}
+      </div>
 
       {!!publishedLocaleString && (
         <>
@@ -45,7 +52,14 @@ export function Metadata({
       {tags.length > 0 && (
         <>
           <div>Tags:</div>
-          <div>{tags.map((tag, index) => [index > 0 && ", ", <Link key={tag?._id} href={`/tag/${tag?.slug}`}>{tag?.name}</Link>])}</div>
+          <div>
+            {tags.map((tag, index) => [
+              index > 0 && ", ",
+              <Link key={tag?._id} href={`/tag/${tag?.slug}`}>
+                {tag?.name}
+              </Link>,
+            ])}
+          </div>
         </>
       )}
     </div>

@@ -31,7 +31,12 @@ export function Preview({
 
       <Markdown rehypePlugins={[rehypeRaw]}>{preview}</Markdown>
 
-      <Metadata authors={authors} publishedAt={publishedAt} tags={tags} updatedAt={updatedAt} />
+      <Metadata
+        authors={authors}
+        publishedAt={publishedAt}
+        tags={tags}
+        updatedAt={updatedAt}
+      />
     </div>
   );
 }

@@ -8,6 +8,7 @@ check:
   before_script:
     - npm install --global corepack@latest
     - corepack enable pnpm
+    - pnpm install
 
   image: node:lts
 

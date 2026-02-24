@@ -25,7 +25,12 @@ export default function BlogPostPage(): ReactNode {
 
       <Markdown rehypePlugins={[rehypeRaw]}>{post.body}</Markdown>
 
-      <Metadata authors={post.authors} publishedAt={post.publishedAt} tags={post.tags} updatedAt={post.updatedAt} />
+      <Metadata
+        authors={post.authors}
+        publishedAt={post.publishedAt}
+        tags={post.tags}
+        updatedAt={post.updatedAt}
+      />
     </>
   );
 }
