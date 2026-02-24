@@ -177,8 +177,10 @@ select {
   @apply flex;
   @apply flex-row;
   @apply gap-2;
+  @apply hover:no-underline;
   @apply p-2;
   @apply rounded-lg;
+  @apply text-ctp-text;
 }
 
 .projects {
@@ -186,6 +188,7 @@ select {
   @apply flex-col;
   @apply gap-4;
 }
+
 .project {
   @apply bg-ctp-sky/10;
   @apply justify-between;
