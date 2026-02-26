@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 
 export function Spinner(): ReactNode {
   return (
-    <div className="loading" role="status">
+    <output className="loading">
       <svg
         aria-hidden="true"
         fill="none"
@@ -19,6 +19,6 @@ export function Spinner(): ReactNode {
         />
       </svg>
       <span className="sr-only">Loading...</span>
-    </div>
+    </output>
   );
 }

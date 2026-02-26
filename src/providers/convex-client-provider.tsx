@@ -3,8 +3,12 @@
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import { type ReactNode } from "react";
 
-const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+import { env } from "~/env";
 
-export function ConvexClientProvider({ children }: { children: ReactNode }) {
+const convex = new ConvexReactClient(env.NEXT_PUBLIC_CONVEX_URL);
+
+export function ConvexClientProvider({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return <ConvexProvider client={convex}>{children}</ConvexProvider>;
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DownloadIcon, GitLabIcon, WebsiteIcon } from "~/components";
+import { GitLabIcon, WebsiteIcon } from "~/components";
 
 export default function ValorantRandomizerPage(): ReactNode {
   return (

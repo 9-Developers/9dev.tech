@@ -34,20 +34,19 @@ export function Metadata({
         ])}
       </div>
 
-      {!!publishedLocaleString && (
+      {publishedLocaleString && (
         <>
           <div>Published at:</div>
           <div>{publishedLocaleString}</div>
         </>
       )}
 
-      {!!updatedLocaleString &&
-        updatedLocaleString !== publishedLocaleString && (
-          <>
-            <div>Updated at:</div>
-            <div>{updatedLocaleString}</div>
-          </>
-        )}
+      {updatedLocaleString && updatedLocaleString !== publishedLocaleString && (
+        <>
+          <div>Updated at:</div>
+          <div>{updatedLocaleString}</div>
+        </>
+      )}
 
       {tags.length > 0 && (
         <>

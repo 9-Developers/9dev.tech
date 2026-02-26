@@ -12,9 +12,7 @@ export function Provider({
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return <>{children}</>;
-  } else {
+  if (mounted) {
     return (
       <ThemeProvider
         attribute="class"
@@ -23,5 +21,7 @@ export function Provider({
         {children}
       </ThemeProvider>
     );
+  } else {
+    return <>{children}</>;
   }
 }
