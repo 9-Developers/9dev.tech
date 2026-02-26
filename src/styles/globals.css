@@ -82,6 +82,7 @@ main {
   @apply flex;
   @apply flex-col;
   @apply grow;
+  @apply mb-8;
   @apply mx-[10%];
   @apply w-4/5;
 }
@@ -89,6 +90,34 @@ main {
 a {
   @apply text-ctp-sky;
   @apply hover:underline;
+}
+
+blockquote {
+  @apply bg-ctp-surface0;
+  @apply border-ctp-sky;
+  @apply border-l-2;
+  @apply my-2;
+  @apply px-6;
+  @apply py-1;
+}
+
+blockquote p {
+  @apply mb-0;
+}
+
+button {
+  @apply bg-ctp-surface0;
+  @apply hover:bg-ctp-surface2;
+  @apply cursor-pointer;
+  @apply p-2;
+  @apply rounded-lg;
+  @apply transition-colors;
+}
+
+code {
+  @apply bg-ctp-surface0;
+  @apply py-1;
+  @apply rounded-lg;
 }
 
 h1,
@@ -200,6 +229,28 @@ select {
   @apply gap-4;
 }
 
+/* ****************************** Author page ******************************* */
+
+.author-about {
+  @apply mb-4;
+}
+
+.author-name {
+  @apply flex;
+  @apply flex-row;
+  @apply gap-4;
+  @apply items-center;
+  @apply mb-4;
+}
+
+.author-name h1 {
+  @apply mb-0;
+}
+
+.author-name img {
+  @apply rounded-full;
+}
+
 /* *************************** Blog/project page **************************** */
 
 .content-cell {
@@ -219,19 +270,21 @@ select {
   @apply gap-4;
   @apply grid;
   @apply grid-cols-2;
+  @apply mb-8;
 }
 
 .link {
   @apply flex;
   @apply flex-row;
   @apply gap-2;
-  @apply mb-2;
+  @apply items-center;
+  @apply justify-center;
 }
 
 .links {
-  @apply flex;
-  @apply flex-row;
   @apply gap-4;
+  @apply grid;
+  @apply grid-cols-3;
   @apply mb-4;
 }
 

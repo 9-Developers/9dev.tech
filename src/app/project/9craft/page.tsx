@@ -9,6 +9,15 @@ export default function NineCraftPage(): ReactNode {
     <>
       <h1>9craft</h1>
 
+      <Image
+        className="mb-4"
+        src="/images/project/9craft.webp"
+        alt="9craft logo"
+        style={{ objectFit: "contain" }}
+        width={192}
+        height={192}
+      />
+
       <p>
         <strong className="text-ctp-red">
           9craft is still in development!
@@ -39,15 +48,6 @@ export default function NineCraftPage(): ReactNode {
           <span>Code</span>
         </Link>
       </div>
-
-      <Image
-        className="mb-4"
-        src="/images/project/9craft.webp"
-        alt="9craft logo"
-        style={{ objectFit: "contain" }}
-        width={192}
-        height={192}
-      />
 
       <h2>About</h2>
 

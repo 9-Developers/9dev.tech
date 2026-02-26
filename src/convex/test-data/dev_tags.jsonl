@@ -1,2 +1,4 @@
-{"name": "letter case", "slug": "letter-case"}
-{"name": "title case", "slug": "title-case"}
+{ "name": "letter case", "slug": "letter-case" }
+{ "name": "title case", "slug": "title-case" }
+{ "name": "unpublished", "slug": "unpublished" }
+{ "name": "test", "slug": "test" }

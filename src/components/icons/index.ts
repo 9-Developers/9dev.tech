@@ -1,0 +1,16 @@
+export { AnilistIcon } from "./anilist-icon";
+export { BlueskyIcon } from "./bluesky-icon";
+export { DiscordIcon } from "./discord-icon";
+export { DownloadIcon } from "./download-icon";
+export { EmailIcon } from "./email-icon";
+export { GitLabIcon } from "./gitlab-icon";
+export { GitHubIcon } from "./github-icon";
+export { InstagramIcon } from "./instagram-icon";
+export { MastadonIcon } from "./mastadon-icon";
+export { SignalIcon } from "./signal-icon";
+export { SpotifyIcon } from "./spotify-icon";
+export { ThreadsIcon } from "./threads-icon";
+export { TwitchIcon } from "./twitch-icon";
+export { WebsiteIcon } from "./website-icon";
+export { XIcon } from "./x-icon";
+export { YouTubeIcon } from "./youtube-icon";

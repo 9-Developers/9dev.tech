@@ -1,0 +1,15 @@
+{ "icon": "anilist", "name": "AniList" }
+{ "icon": "bluesky", "name": "Bluesky" }
+{ "icon": "discord", "name": "Discord" }
+{ "icon": "email", "name": "Email" }
+{ "icon": "github", "name": "GitHub" }
+{ "icon": "gitlab", "name": "GitLab" }
+{ "icon": "instagram", "name": "Instagram" }
+{ "icon": "mastadon", "name": "Mastadon" }
+{ "icon": "signal", "name": "Signal" }
+{ "icon": "spotify", "name": "Spotify" }
+{ "icon": "threads", "name": "Threads" }
+{ "icon": "twitch", "name": "Twitch" }
+{ "icon": "website", "name": "Website" }
+{ "icon": "x", "name": "X/Twitter" }
+{ "icon": "youtube", "name": "YouTube" }

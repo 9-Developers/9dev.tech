@@ -1,2 +1,2 @@
-export * from "./logos";
+export * from "./icons";
 export { Spinner } from "./spinner";

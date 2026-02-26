@@ -9,6 +9,15 @@ export default function ValorantRandomizerPage(): ReactNode {
     <>
       <h1>Valorant Randomizer</h1>
 
+      <Image
+        className="mb-4"
+        src="/images/project/Valorant Randomizer.webp"
+        alt="9craft logo"
+        style={{ objectFit: "contain" }}
+        width={192}
+        height={192}
+      />
+
       <div className="links">
         <Link className="link" href="https://www.limpdick.io" target="_blank">
           <WebsiteIcon />
@@ -24,15 +33,6 @@ export default function ValorantRandomizerPage(): ReactNode {
           <span>Code</span>
         </Link>
       </div>
-
-      <Image
-        className="mb-4"
-        src="/images/project/Valorant Randomizer.webp"
-        alt="9craft logo"
-        style={{ objectFit: "contain" }}
-        width={192}
-        height={192}
-      />
 
       <h2>About</h2>
 

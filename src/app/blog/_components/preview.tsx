@@ -15,13 +15,13 @@ export function Preview({
   title,
   updatedAt,
 }: Readonly<{
-  authors: (Doc<"dev_authors"> | null)[];
+  authors: Doc<"dev_authors">[];
   preview: string;
-  publishedAt: number | null;
+  publishedAt?: number;
   slug: string;
-  tags: (Doc<"dev_tags"> | null)[];
+  tags: Doc<"dev_tags">[];
   title: string;
-  updatedAt: number | null;
+  updatedAt?: number;
 }>): ReactNode {
   return (
     <div className="content-cell flex-col">

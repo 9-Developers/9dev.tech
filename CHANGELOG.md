@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- Social/link icons
+- Authors page
+
 ### Changed
 
 ### Deprecated

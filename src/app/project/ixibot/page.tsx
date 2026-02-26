@@ -9,6 +9,15 @@ export default function IxibotPage(): ReactNode {
     <>
       <h1>Ixibot</h1>
 
+      <Image
+        className="mb-4"
+        src="/images/project/Ixibot.webp"
+        alt="9craft logo"
+        style={{ objectFit: "contain" }}
+        width={192}
+        height={192}
+      />
+
       <p>
         <strong className="text-ctp-red">
           Ixibot is still in development!
@@ -34,15 +43,6 @@ export default function IxibotPage(): ReactNode {
           <span>Code</span>
         </Link>
       </div>
-
-      <Image
-        className="mb-4"
-        src="/images/project/Ixibot.webp"
-        alt="9craft logo"
-        style={{ objectFit: "contain" }}
-        width={192}
-        height={192}
-      />
 
       <h2>About</h2>
 

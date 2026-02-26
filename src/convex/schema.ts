@@ -4,39 +4,40 @@ import { v } from "convex/values";
 export default defineSchema({
   dev_authors: defineTable({
     about: v.string(),
-    links: v.array(
-      v.object({
-        link: v.string(),
-        linkId: v.id("dev_links"),
-      }),
-    ),
     name: v.string(),
     picture: v.string(),
     slug: v.string(),
-  }).index("dev_author_by_slug", ["slug"]),
-  dev_links: defineTable({
+  }).index("by_slug", ["slug"]),
+  dev_author_links: defineTable({
+    authorId: v.id("dev_authors"),
+    iconId: v.id("dev_icons"),
+    href: v.optional(v.string()),
+    name: v.optional(v.string()),
+  }).index("by_author", ["authorId"]),
+  dev_icons: defineTable({
     icon: v.string(),
     name: v.string(),
   }),
   dev_posts: defineTable({
     authors: v.array(v.id("dev_authors")),
     body: v.string(),
+    isPublished: v.boolean(),
     preview: v.string(),
-    publishedAt: v.union(v.null(), v.number()),
+    publishedAt: v.optional(v.number()),
     slug: v.string(),
     title: v.string(),
-    updatedAt: v.union(v.null(), v.number()),
+    updatedAt: v.optional(v.number()),
   })
-    .index("dev_post_by_slug", ["slug"])
-    .index("dev_post_by_publishedAt", ["publishedAt"]),
+    .index("by_slug", ["slug"])
+    .index("by_published", ["isPublished", "publishedAt"]),
   dev_post_tags: defineTable({
     postId: v.id("dev_posts"),
     tagId: v.id("dev_tags"),
   })
-    .index("dev_postId", ["postId"])
-    .index("dev_tagId", ["tagId"]),
+    .index("by_post", ["postId"])
+    .index("by_tag", ["tagId"]),
   dev_tags: defineTable({
     name: v.string(),
     slug: v.string(),
-  }).index("dev_tag_by_slug", ["slug"]),
+  }).index("by_slug", ["slug"]),
 });

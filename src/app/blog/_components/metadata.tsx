@@ -9,10 +9,10 @@ export function Metadata({
   tags,
   updatedAt,
 }: Readonly<{
-  authors: (Doc<"dev_authors"> | null)[];
-  publishedAt: number | null;
-  tags: (Doc<"dev_tags"> | null)[];
-  updatedAt: number | null;
+  authors: Doc<"dev_authors">[];
+  publishedAt?: number;
+  tags: Doc<"dev_tags">[];
+  updatedAt?: number;
 }>): ReactNode {
   const publishedLocaleString = publishedAt
     ? new Date(publishedAt).toLocaleString()
@@ -28,8 +28,8 @@ export function Metadata({
       <div>
         {authors.map((author, index) => [
           index > 0 && ", ",
-          <Link key={author?._id} href={`/author/${author?.slug}`}>
-            {author?.name}
+          <Link key={author._id} href={`/author/${author.slug}`}>
+            {author.name}
           </Link>,
         ])}
       </div>
@@ -54,8 +54,8 @@ export function Metadata({
           <div>
             {tags.map((tag, index) => [
               index > 0 && ", ",
-              <Link key={tag?._id} href={`/tag/${tag?.slug}`}>
-                {tag?.name}
+              <Link key={tag._id} href={`/tag/${tag.slug}`}>
+                {tag.name}
               </Link>,
             ])}
           </div>
