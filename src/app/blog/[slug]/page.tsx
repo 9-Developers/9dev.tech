@@ -12,7 +12,7 @@ import { api } from "~/convex/_generated/api";
 
 export default function BlogPostPage(): ReactNode {
   const { slug } = useParams<{ slug: string }>();
-  const post = useQuery(api.tasks.getPost, { slug });
+  const post = useQuery(api.posts.getPost, { slug });
 
   if (post === undefined) {
     return <Spinner />;
