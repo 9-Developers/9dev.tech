@@ -1,6 +1,7 @@
-[![discord](https://img.shields.io/discord/452233740408717313?label=discord&logo=discord)][1]
-[![license](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)][2]
-[![pipeline](https://img.shields.io/gitlab/pipeline-status/9developers/9dev.tech)][3]
+[![Discord](https://img.shields.io/discord/452233740408717313?color=738ADB&label=discord&logo=discord)][1]
+[![License](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)][2]
+[![Pipeline](https://img.shields.io/gitlab/pipeline-status/9developers/9dev.tech)][3]
+![Sonar Quality Gate](https://img.shields.io/sonar/quality_gate/9developers_9dev.tech?server=https%3A%2F%2Fsonarcloud.io)
 
 # [9dev.tech](https://www.9dev.tech)
 
