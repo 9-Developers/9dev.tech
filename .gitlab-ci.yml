@@ -34,7 +34,6 @@ sonarcloud-check:
   only:
     - merge_requests
     - main
-    - development
 
   script:
     - sonar-scanner

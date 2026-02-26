@@ -14,10 +14,10 @@ export function Metadata({
   tags: (Doc<"dev_tags"> | null)[];
   updatedAt: number | null;
 }>): ReactNode {
-  const publishedLocaleString = !!publishedAt
+  const publishedLocaleString = publishedAt
     ? new Date(publishedAt).toLocaleString()
     : null;
-  const updatedLocaleString = !!updatedAt
+  const updatedLocaleString = updatedAt
     ? new Date(updatedAt).toLocaleString()
     : null;
 
