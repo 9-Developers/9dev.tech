@@ -9,15 +9,27 @@ export default function IxibotPage(): ReactNode {
     <>
       <h1>Ixibot</h1>
 
-      <p><strong className="text-ctp-red">Ixibot is still in development!</strong></p>
+      <p>
+        <strong className="text-ctp-red">
+          Ixibot is still in development!
+        </strong>
+      </p>
 
       <div className="links">
-        <Link className="link" href="https://gitlab.com/9developers/ixibot/-/releases" target="_blank">
+        <Link
+          className="link"
+          href="https://gitlab.com/9developers/ixibot/-/releases"
+          target="_blank"
+        >
           <DownloadIcon />
           <span>Downloads</span>
         </Link>
 
-        <Link className="link" href="https://gitlab.com/9developers/ixibot" target="_blank">
+        <Link
+          className="link"
+          href="https://gitlab.com/9developers/ixibot"
+          target="_blank"
+        >
           <GitLabIcon />
           <span>Code</span>
         </Link>
@@ -36,5 +48,5 @@ export default function IxibotPage(): ReactNode {
 
       <p>A self-hosted bot for Twitch and Discord, YouTube, and Twitter.</p>
     </>
-  )
+  );
 }

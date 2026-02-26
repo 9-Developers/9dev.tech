@@ -9,10 +9,18 @@ export default function NineCraftPage(): ReactNode {
     <>
       <h1>9craft</h1>
 
-      <p><strong className="text-ctp-red">9craft is still in development!</strong></p>
+      <p>
+        <strong className="text-ctp-red">
+          9craft is still in development!
+        </strong>
+      </p>
 
       <div className="links">
-        <Link className="link" href="https://gitlab.com/9developers/9craft/-/releases" target="_blank">
+        <Link
+          className="link"
+          href="https://gitlab.com/9developers/9craft/-/releases"
+          target="_blank"
+        >
           <DownloadIcon />
           <span>Downloads</span>
         </Link>
@@ -22,7 +30,11 @@ export default function NineCraftPage(): ReactNode {
           <span>Website (not live yet)</span>
         </Link>
 
-        <Link className="link" href="https://gitlab.com/9developers/9craft" target="_blank">
+        <Link
+          className="link"
+          href="https://gitlab.com/9developers/9craft"
+          target="_blank"
+        >
           <GitLabIcon />
           <span>Code</span>
         </Link>
@@ -44,8 +56,8 @@ export default function NineCraftPage(): ReactNode {
       <h3>9craft map</h3>
 
       <p>
-        A Minecraft server (PaperMC) plugin that provides world maps.
-        Inspired by Dynmap.
+        A Minecraft server (PaperMC) plugin that provides world maps. Inspired
+        by Dynmap.
       </p>
 
       <h3>9craft web server</h3>
@@ -55,5 +67,5 @@ export default function NineCraftPage(): ReactNode {
         plugins can integrate with. It can host websites, APIs, and websockets.
       </p>
     </>
-  )
+  );
 }

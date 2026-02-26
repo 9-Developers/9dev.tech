@@ -15,7 +15,11 @@ export default function ValorantRandomizerPage(): ReactNode {
           <span>Website</span>
         </Link>
 
-        <Link className="link" href="https://gitlab.com/9developers/valorant-randomizer" target="_blank">
+        <Link
+          className="link"
+          href="https://gitlab.com/9developers/valorant-randomizer"
+          target="_blank"
+        >
           <GitLabIcon />
           <span>Code</span>
         </Link>
@@ -34,5 +38,5 @@ export default function ValorantRandomizerPage(): ReactNode {
 
       <p>Valorant agent and weapon randomizer.</p>
     </>
-  )
+  );
 }

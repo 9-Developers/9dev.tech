@@ -14,7 +14,10 @@ export function Project({
   slug: string;
 }>): ReactNode {
   return (
-    <Link className={className ? className + " project" : "project"} href={`/project/${slug}`}>
+    <Link
+      className={className ? className + " project" : "project"}
+      href={`/project/${slug}`}
+    >
       <div>
         <Image
           src={`/images/project/${name}.webp`}
