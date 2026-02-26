@@ -1,10 +1,12 @@
-[![discord](https://discordapp.com/api/guilds/452233740408717313/widget.png?style=shield)][1]
+[![discord](https://img.shields.io/discord/452233740408717313?label=discord&logo=discord)][1]
 [![license](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)][2]
-[![pipeline](https://gitlab.com/9developers/9dev.tech//badges/main/pipeline.svg)][3]
+[![pipeline](https://img.shields.io/gitlab/pipeline-status/9developers/9dev.tech)][3]
 
 # [9dev.tech](https://www.9dev.tech)
 
 9 Developers website.
+
+Built with Typescript, React, and Next.js. Hosted on Vercel.
 
 [1]: https://discord.gg/KTgshSbEUU
 [2]: https://opensource.org/license/bsd-3-clause
