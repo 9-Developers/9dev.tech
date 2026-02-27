@@ -1,34 +1,61 @@
 import { useTheme } from "next-themes";
 import { type ReactNode } from "react";
 
+import {
+  AngleDownIcon,
+  ThemeAutoIcon,
+  ThemeFrappeIcon,
+  ThemeLatteIcon,
+  ThemeMacchiatoIcon,
+  ThemeMochaIcon,
+} from "~/components";
+
+function getSummary(theme?: Readonly<string>): ReactNode {
+  let icon: ReactNode;
+  let label: string;
+
+  if ("latte" === theme) {
+    icon = <ThemeLatteIcon />;
+    label = "Latte (Light)";
+  } else if ("frappe" === theme) {
+    icon = <ThemeFrappeIcon />;
+    label = "Frappé";
+  } else if ("macchiato" === theme) {
+    icon = <ThemeMacchiatoIcon />;
+    label = "Macchiato";
+  } else if ("mocha" === theme) {
+    icon = <ThemeMochaIcon />;
+    label = "Mocha (Dark)";
+  } else {
+    icon = <ThemeAutoIcon />;
+    label = "System";
+  }
+
+  return (
+    <>
+      {icon}
+      <span>{label}</span>
+    </>
+  )
+};
+
 export function ThemeSwitcher(): ReactNode {
   const { theme, setTheme } = useTheme();
 
   return (
-    <select
-      name="theme"
-      value={theme}
-      onChange={(event) => setTheme(event.target.value)}
-    >
-      <option value="system">
-        <span aria-hidden="true">💻</span> System
-      </option>
+    <details>
+      <summary>
+        {getSummary(theme)}
+        <AngleDownIcon className="expand-icon" />
+      </summary>
 
-      <option value="latte">
-        <span aria-hidden="true">🌻</span> Latte (Light)
-      </option>
-
-      <option value="frappe">
-        <span aria-hidden="true">🪴</span> Frappé
-      </option>
-
-      <option value="macchiato">
-        <span aria-hidden="true">🌺</span> Macchiato
-      </option>
-
-      <option value="mocha">
-        <span aria-hidden="true">🌿</span> Mocha (Dark)
-      </option>
-    </select>
+      <ul>
+        <li onClick={() => setTheme("system")}>{getSummary("system")}</li>
+        <li onClick={() => setTheme("latte")}>{getSummary("latte")}</li>
+        <li onClick={() => setTheme("frappe")}>{getSummary("frappe")}</li>
+        <li onClick={() => setTheme("macchiato")}>{getSummary("macchiato")}</li>
+        <li onClick={() => setTheme("mocha")}>{getSummary("mocha")}</li>
+      </ul>
+    </details>
   );
 }

@@ -10,9 +10,6 @@ and this project adheres to
 
 ### Added
 
-- Social/link icons
-- Authors page
-
 ### Changed
 
 ### Deprecated
@@ -20,6 +17,20 @@ and this project adheres to
 ### Fixed
 
 ### Removed
+
+## [0.4.0] - 2026-02-26
+
+### Added
+
+- Social/link icons
+- Authors page
+
+### Changed
+
+- Theme selector
+- Blog pagination
+- Database schema (links/icons)
+- Link formatting
 
 ## [0.3.0] - 2026-02-25
 

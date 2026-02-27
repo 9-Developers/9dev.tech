@@ -120,6 +120,56 @@ code {
   @apply rounded-lg;
 }
 
+details {
+  @apply flex;
+  @apply flex-col;
+  @apply justify-center;
+  @apply relative;
+}
+
+details li {
+  @apply hover:bg-ctp-surface0;
+  @apply transition-colors;
+}
+
+details summary {
+  @apply border;
+  @apply border-ctp-sky;
+  @apply list-none;
+  @apply p-2;
+  @apply rounded-lg;
+}
+
+details li,
+details summary {
+  @apply cursor-pointer;
+  @apply flex;
+  @apply flex-row;
+  @apply gap-2;
+  @apply items-center;
+}
+
+details ul {
+  @apply absolute;
+  @apply bg-ctp-mantle;
+  @apply mt-1;
+  @apply p-2;
+  @apply right-0;
+  @apply shadow-lg/30;
+  @apply shadow-ctp-sky;
+  @apply min-w-max;
+  @apply z-10;
+}
+
+details .expand-icon {
+  @apply duration-300;
+  @apply rotate-0;
+}
+
+details:open .expand-icon {
+  @apply -rotate-90;
+}
+
 h1,
 h2,
 h3,

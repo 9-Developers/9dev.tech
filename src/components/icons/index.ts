@@ -1,3 +1,4 @@
+export { AngleDownIcon } from "./angle-down-icon";
 export { AnilistIcon } from "./anilist-icon";
 export { BlueskyIcon } from "./bluesky-icon";
 export { DiscordIcon } from "./discord-icon";
@@ -9,6 +10,11 @@ export { InstagramIcon } from "./instagram-icon";
 export { MastadonIcon } from "./mastadon-icon";
 export { SignalIcon } from "./signal-icon";
 export { SpotifyIcon } from "./spotify-icon";
+export { ThemeAutoIcon } from "./theme-auto-icon";
+export { ThemeFrappeIcon } from "./theme-frappe-icon";
+export { ThemeLatteIcon } from "./theme-latte-icon";
+export { ThemeMacchiatoIcon } from "./theme-macchiato-icon";
+export { ThemeMochaIcon } from "./theme-mocha-icon";
 export { ThreadsIcon } from "./threads-icon";
 export { TwitchIcon } from "./twitch-icon";
 export { WebsiteIcon } from "./website-icon";
