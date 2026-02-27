@@ -1,6 +1,8 @@
 import { type ReactNode } from "react";
 
-export function AngleDownIcon({ className }: Readonly<{ className?: string; }>): ReactNode {
+export function AngleDownIcon({
+  className,
+}: Readonly<{ className?: string }>): ReactNode {
   return (
     <svg
       className={className}

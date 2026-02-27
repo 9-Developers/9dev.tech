@@ -36,8 +36,8 @@ function getSummary(theme?: Readonly<string>): ReactNode {
       {icon}
       <span>{label}</span>
     </>
-  )
-};
+  );
+}
 
 export function ThemeSwitcher(): ReactNode {
   const { theme, setTheme } = useTheme();
