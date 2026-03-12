@@ -6,9 +6,11 @@ import {
   DiscordIcon,
   DownloadIcon,
   EmailIcon,
+  FacebookIcon,
   GitHubIcon,
   GitLabIcon,
   InstagramIcon,
+  LinkedInIcon,
   MastadonIcon,
   SignalIcon,
   SpotifyIcon,
@@ -30,12 +32,16 @@ export function getIcon(iconName?: Readonly<string>): ReactNode {
     return <DownloadIcon />;
   } else if ("email" === iconName) {
     return <EmailIcon />;
+  } else if ("facebook" === iconName) {
+    return <FacebookIcon />;
   } else if ("github" === iconName) {
     return <GitHubIcon />;
   } else if ("gitlab" === iconName) {
     return <GitLabIcon />;
   } else if ("instagram" === iconName) {
     return <InstagramIcon />;
+  } else if ("linkedin" === iconName) {
+    return <LinkedInIcon />;
   } else if ("mastadon" === iconName) {
     return <MastadonIcon />;
   } else if ("signal" === iconName) {

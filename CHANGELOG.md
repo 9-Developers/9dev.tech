@@ -18,6 +18,18 @@ and this project adheres to
 
 ### Removed
 
+## [0.5.1] - 2026-03-12
+
+### Added
+
+- Facebook icon
+- LinkedIn icon
+
+### Changed
+
+- Fixed link formatting (text color)
+- Move author components into \[slug\] folder
+
 ## [0.5.0] - 2026-03-12
 
 ### Added

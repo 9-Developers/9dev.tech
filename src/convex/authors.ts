@@ -30,7 +30,9 @@ export const getAuthor = query({
           "dev_icons",
           link.iconId,
         );
-        const name: string = link.name ?? icon!.name;
+        const name: string = link.name
+          ? `${icon!.name}: ${link.name}`
+          : icon!.name;
 
         return {
           ...link,

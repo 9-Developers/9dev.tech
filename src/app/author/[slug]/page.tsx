@@ -8,7 +8,7 @@ import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
 import { Spinner } from "~/app/_components";
-import { SocialLink } from "~/app/author/_components";
+import { SocialLink } from "~/app/author/[slug]/_components";
 import { api } from "~/convex/_generated/api";
 
 export default function AuthorPage(): ReactNode {

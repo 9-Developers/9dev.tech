@@ -10,7 +10,7 @@ export function SocialLink({
 }: Readonly<{
   href?: string;
   icon: string;
-  name?: string;
+  name: string;
 }>): ReactNode {
   if (href) {
     return (

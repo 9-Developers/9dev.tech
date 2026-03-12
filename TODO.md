@@ -1,4 +1,4 @@
 # TODO
 
-- Tag pages
+- Author link ordering
 - Tag searching

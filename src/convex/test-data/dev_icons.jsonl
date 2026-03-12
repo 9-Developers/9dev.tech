@@ -2,9 +2,11 @@
 { "icon": "bluesky", "name": "Bluesky" }
 { "icon": "discord", "name": "Discord" }
 { "icon": "email", "name": "Email" }
+{ "icon": "facebook", "name": "Facebook" }
 { "icon": "github", "name": "GitHub" }
 { "icon": "gitlab", "name": "GitLab" }
 { "icon": "instagram", "name": "Instagram" }
+{ "icon": "linkedin", "name": "LinkedIn" }
 { "icon": "mastadon", "name": "Mastadon" }
 { "icon": "signal", "name": "Signal" }
 { "icon": "spotify", "name": "Spotify" }

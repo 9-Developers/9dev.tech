@@ -88,7 +88,6 @@ main {
 }
 
 a {
-  /* @apply text-ctp-sky; */
   @apply hover:underline;
 }
 
@@ -328,7 +327,6 @@ select {
   @apply flex-row;
   @apply gap-2;
   @apply items-center;
-  /* @apply justify-center; */
 }
 
 .links {
@@ -338,12 +336,20 @@ select {
   @apply mb-4;
 }
 
+.links a {
+  @apply text-ctp-sky;
+}
+
 .metadata {
   @apply gap-x-2;
   @apply grid;
   @apply grid-cols-[max-content_1fr];
   @apply mb-8;
   @apply text-sm;
+}
+
+.metadata a {
+  @apply text-ctp-sky;
 }
 
 .project {
