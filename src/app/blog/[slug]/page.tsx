@@ -6,8 +6,7 @@ import { type ReactNode } from "react";
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
-import { Metadata } from "~/app/blog/_components";
-import { Spinner } from "~/components";
+import { Metadata, Spinner } from "~/app/_components";
 import { api } from "~/convex/_generated/api";
 
 export default function BlogPostPage(): ReactNode {

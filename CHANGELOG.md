@@ -18,6 +18,17 @@ and this project adheres to
 
 ### Removed
 
+## [0.5.0] - 2026-03-12
+
+### Added
+
+- Tags page
+
+### Changed
+
+- Moved src/components to src/app/\_components
+- Refactored posts component for use in both Blogs page and Tag page
+
 ## [0.4.0] - 2026-02-26
 
 ### Added

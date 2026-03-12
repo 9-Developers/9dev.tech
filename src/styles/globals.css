@@ -88,7 +88,7 @@ main {
 }
 
 a {
-  @apply text-ctp-sky;
+  /* @apply text-ctp-sky; */
   @apply hover:underline;
 }
 
@@ -96,7 +96,7 @@ blockquote {
   @apply bg-ctp-surface0;
   @apply border-ctp-sky;
   @apply border-l-2;
-  @apply my-2;
+  @apply mb-4;
   @apply px-6;
   @apply py-1;
 }
@@ -181,13 +181,13 @@ h6 {
 
 h1 {
   @apply font-extrabold;
-  @apply mb-4;
+  @apply mb-6;
   @apply text-5xl;
 }
 
 h2 {
   @apply font-extrabold;
-  @apply mb-3;
+  @apply mb-4;
   @apply text-3xl;
 }
 
@@ -199,7 +199,7 @@ h3 {
 
 h4 {
   @apply font-bold;
-  @apply mb-1;
+  @apply mb-2;
   @apply text-lg;
 }
 
@@ -282,7 +282,7 @@ select {
 /* ****************************** Author page ******************************* */
 
 .author-about {
-  @apply mb-4;
+  /* @apply mb-4; */
 }
 
 .author-name {
@@ -328,11 +328,11 @@ select {
   @apply flex-row;
   @apply gap-2;
   @apply items-center;
-  @apply justify-center;
+  /* @apply justify-center; */
 }
 
 .links {
-  @apply gap-4;
+  @apply gap-2;
   @apply grid;
   @apply grid-cols-3;
   @apply mb-4;
@@ -371,4 +371,18 @@ select {
 .project span {
   @apply flex-4;
   @apply text-end;
+}
+
+/* ******************************* Tags page ******************************** */
+
+.tag {
+  @apply flex;
+  @apply items-center;
+}
+
+.tags {
+  @apply flex;
+  @apply flex-wrap;
+  @apply gap-2;
+  @apply justify-center;
 }

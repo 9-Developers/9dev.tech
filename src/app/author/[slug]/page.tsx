@@ -7,10 +7,9 @@ import { type ReactNode } from "react";
 import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
-import { Spinner } from "~/components";
+import { Spinner } from "~/app/_components";
+import { SocialLink } from "~/app/author/_components";
 import { api } from "~/convex/_generated/api";
-
-import { SocialLink } from "../_components";
 
 export default function AuthorPage(): ReactNode {
   const { slug } = useParams<{ slug: string }>();

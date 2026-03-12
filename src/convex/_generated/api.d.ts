@@ -10,6 +10,7 @@
 
 import type * as authors from "../authors.js";
 import type * as posts from "../posts.js";
+import type * as tags from "../tags.js";
 
 import type {
   ApiFromModules,
@@ -20,6 +21,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   authors: typeof authors;
   posts: typeof posts;
+  tags: typeof tags;
 }>;
 
 /**

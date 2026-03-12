@@ -17,7 +17,7 @@ import {
   WebsiteIcon,
   XIcon,
   YouTubeIcon,
-} from "~/components";
+} from "~/app/_components";
 
 export function getIcon(iconName?: Readonly<string>): ReactNode {
   if ("anilist" === iconName) {

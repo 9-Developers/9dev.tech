@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DownloadIcon, GitLabIcon, WebsiteIcon } from "~/components";
+import { DownloadIcon, GitLabIcon, WebsiteIcon } from "~/app/_components";
 
 export default function NineCraftPage(): ReactNode {
   return (

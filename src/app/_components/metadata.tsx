@@ -36,14 +36,14 @@ export function Metadata({
 
       {publishedLocaleString && (
         <>
-          <div>Published at:</div>
+          <div>Published on:</div>
           <div>{publishedLocaleString}</div>
         </>
       )}
 
       {updatedLocaleString && updatedLocaleString !== publishedLocaleString && (
         <>
-          <div>Updated at:</div>
+          <div>Updated on:</div>
           <div>{updatedLocaleString}</div>
         </>
       )}

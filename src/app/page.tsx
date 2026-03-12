@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DiscordIcon, GitLabIcon } from "~/components";
-
-import { Project } from "./_components";
+import { DiscordIcon, GitLabIcon, Project } from "~/app/_components";
 
 export default function HomePage(): ReactNode {
   return (

@@ -14,7 +14,7 @@ import { type DatabaseReader, query } from "~/convex/_generated/server";
 async function getPostData(
   db: Readonly<DatabaseReader>,
   post: Readonly<Doc<"dev_posts">>,
-) {
+): Promise<Post> {
   const authors: Doc<"dev_authors">[] = await Promise.all(
     post.authors.map((authorId) => db.get("dev_authors", authorId)),
   ).then((authors) => authors.filter((author) => !!author));
@@ -32,6 +32,16 @@ async function getPostData(
     tags,
   };
 }
+
+/**
+ * Full post type including author and tag data.
+ */
+export type Post = Readonly<
+  Omit<Doc<"dev_posts">, "authors"> & {
+    authors: Doc<"dev_authors">[];
+    tags: Doc<"dev_tags">[];
+  }
+>;
 
 /**
  * Get blog post by slug.
@@ -70,6 +80,33 @@ export const getPosts = query({
     const page = await Promise.all(
       results.page.map((post) => getPostData(context.db, post)),
     );
+
+    return {
+      ...results,
+      page,
+    };
+  },
+});
+
+export const getPostsByTag = query({
+  args: {
+    paginationOpts: paginationOptsValidator,
+    tagId: v.id("dev_tags"),
+  },
+  handler: async (context, { paginationOpts, tagId }) => {
+    const results: PaginationResult<Doc<"dev_post_tags">> = await context.db
+      .query("dev_post_tags")
+      .withIndex("by_tag", (q) => q.eq("tagId", tagId))
+      .paginate(paginationOpts);
+    const page = await Promise.all(
+      results.page.map((tagPost) =>
+        context.db
+          .get("dev_posts", tagPost.postId)
+          .then(async (post) =>
+            post?.isPublished ? await getPostData(context.db, post) : null,
+          ),
+      ),
+    ).then((posts) => posts.filter((post) => !!post));
 
     return {
       ...results,

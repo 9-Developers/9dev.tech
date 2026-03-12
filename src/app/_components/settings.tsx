@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DiscordIcon, GitLabIcon } from "~/components";
-
-import { ThemeSwitcher } from ".";
+import { DiscordIcon, GitLabIcon, ThemeSwitcher } from "~/app/_components";
 
 export function Settings(): ReactNode {
   return (

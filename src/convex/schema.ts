@@ -39,5 +39,7 @@ export default defineSchema({
   dev_tags: defineTable({
     name: v.string(),
     slug: v.string(),
-  }).index("by_slug", ["slug"]),
+  })
+    .index("by_name", ["name"])
+    .index("by_slug", ["slug"]),
 });

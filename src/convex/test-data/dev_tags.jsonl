@@ -1,4 +1,6 @@
+{ "name": "even", "slug": "even" }
 { "name": "letter case", "slug": "letter-case" }
+{ "name": "odd", "slug": "odd" }
 { "name": "title case", "slug": "title-case" }
 { "name": "unpublished", "slug": "unpublished" }
 { "name": "test", "slug": "test" }

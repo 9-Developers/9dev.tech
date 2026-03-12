@@ -8,7 +8,7 @@ import {
   ThemeLatteIcon,
   ThemeMacchiatoIcon,
   ThemeMochaIcon,
-} from "~/components";
+} from "~/app/_components";
 
 function getSummary(theme?: Readonly<string>): ReactNode {
   let icon: ReactNode;
