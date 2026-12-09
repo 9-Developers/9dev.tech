@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DiscordIcon, GitLabIcon, Project } from "~/app/_components";
+import { DiscordIcon, ForgejoIcon, Project } from "~/app/_components";
 
 export default function HomePage(): ReactNode {
   return (
@@ -54,9 +54,9 @@ export default function HomePage(): ReactNode {
             <span>Discord</span>
           </Link>
 
-          <Link href="https://gitlab.com/9developers" target="_blank">
-            <GitLabIcon />
-            <span>GitLab</span>
+          <Link href="https://git.9dev.tech/9-Developers" target="_blank">
+            <ForgejoIcon />
+            <span>Forgejo</span>
           </Link>
         </div>
       </div>

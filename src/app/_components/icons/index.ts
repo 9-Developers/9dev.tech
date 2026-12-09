@@ -5,6 +5,7 @@ export { DiscordIcon } from "./discord-icon";
 export { DownloadIcon } from "./download-icon";
 export { EmailIcon } from "./email-icon";
 export { FacebookIcon } from "./facebook-icon";
+export { ForgejoIcon } from "./forgejo-icon";
 export { GitLabIcon } from "./gitlab-icon";
 export { GitHubIcon } from "./github-icon";
 export { InstagramIcon } from "./instagram-icon";

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { GitLabIcon, WebsiteIcon } from "~/app/_components";
+import { ForgejoIcon, WebsiteIcon } from "~/app/_components";
 
 export default function ValorantRandomizerPage(): ReactNode {
   return (
@@ -26,10 +26,10 @@ export default function ValorantRandomizerPage(): ReactNode {
 
         <Link
           className="link"
-          href="https://gitlab.com/9developers/valorant-randomizer"
+          href="https://git.9dev.tech/9-Developers/Valorant-Randomizer"
           target="_blank"
         >
-          <GitLabIcon />
+          <ForgejoIcon />
           <span>Code</span>
         </Link>
       </div>

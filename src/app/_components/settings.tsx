@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DiscordIcon, GitLabIcon, ThemeSwitcher } from "~/app/_components";
+import { DiscordIcon, ForgejoIcon, ThemeSwitcher } from "~/app/_components";
 
 export function Settings(): ReactNode {
   return (
@@ -10,8 +10,8 @@ export function Settings(): ReactNode {
         <DiscordIcon />
       </Link>
 
-      <Link href="https://gitlab.com/9developers" target="_blank">
-        <GitLabIcon />
+      <Link href="https://git.9dev.tech/9-Developers" target="_blank">
+        <ForgejoIcon />
       </Link>
 
       <ThemeSwitcher />

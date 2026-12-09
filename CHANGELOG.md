@@ -10,13 +10,21 @@ and this project adheres to
 
 ### Added
 
+- Forgejo icon
+- Forgejo Actions build and security workflows
+
 ### Changed
+
+- Point code, download, and organization links to Forgejo
+- Link 9craft to Yggdrasil and Ixibot to Hermod
 
 ### Deprecated
 
 ### Fixed
 
 ### Removed
+
+- GitLab pipeline
 
 ## [0.5.1] - 2026-03-12
 

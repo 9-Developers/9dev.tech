@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
-import { DownloadIcon, GitLabIcon, WebsiteIcon } from "~/app/_components";
+import { DownloadIcon, ForgejoIcon, WebsiteIcon } from "~/app/_components";
 
 export default function NineCraftPage(): ReactNode {
   return (
@@ -27,7 +27,7 @@ export default function NineCraftPage(): ReactNode {
       <div className="links">
         <Link
           className="link"
-          href="https://gitlab.com/9developers/9craft/-/releases"
+          href="https://git.9dev.tech/9-Developers/Yggdrasil/releases"
           target="_blank"
         >
           <DownloadIcon />
@@ -41,10 +41,10 @@ export default function NineCraftPage(): ReactNode {
 
         <Link
           className="link"
-          href="https://gitlab.com/9developers/9craft"
+          href="https://git.9dev.tech/9-Developers/Yggdrasil"
           target="_blank"
         >
-          <GitLabIcon />
+          <ForgejoIcon />
           <span>Code</span>
         </Link>
       </div>
