@@ -12,5 +12,5 @@ Built with Typescript, React, and Next.js. Hosted on Vercel.
 
 [1]: https://discord.gg/KTgshSbEUU
 [2]: https://opensource.org/license/bsd-3-clause
-[3]: https://git.9dev.tech/9-Developers/9dev.tech/actions/workflows/build.yml
-[4]: https://git.9dev.tech/9-Developers/9dev.tech/actions/workflows/security.yml
+[3]: https://git.9dev.tech/9-Developers/9dev.tech/actions?workflow=build.yml
+[4]: https://git.9dev.tech/9-Developers/9dev.tech/actions?workflow=security.yml

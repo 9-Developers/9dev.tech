@@ -16,7 +16,7 @@ and this project adheres to
 ### Changed
 
 - Point code, download, and organization links to Forgejo
-- Link 9craft to Yggdrasil and Ixibot to Hermod
+- Link 9craft to Yggdrasil
 
 ### Deprecated
 
@@ -25,6 +25,8 @@ and this project adheres to
 ### Removed
 
 - GitLab pipeline
+- Ixibot code and download links; the Hermod repository is private
+- Contributing guide and code of conduct
 
 ## [0.5.1] - 2026-03-12
 
