@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_call:
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: node-26/freebsd/amd64
+    timeout-minutes: 20
+    env:
+      # Placeholders so env validation and the Convex client pass at build time.
+      NEXT_PUBLIC_CONVEX_SITE_URL: https://ci-placeholder.convex.site
+      NEXT_PUBLIC_CONVEX_URL: https://ci-placeholder.convex.cloud
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build

@@ -1,8 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
 import { type ReactNode } from "react";
-
-import { DownloadIcon, GitLabIcon } from "~/app/_components";
 
 export default function IxibotPage(): ReactNode {
   return (
@@ -23,26 +20,6 @@ export default function IxibotPage(): ReactNode {
           Ixibot is still in development!
         </strong>
       </p>
-
-      <div className="links">
-        <Link
-          className="link"
-          href="https://gitlab.com/9developers/ixibot/-/releases"
-          target="_blank"
-        >
-          <DownloadIcon />
-          <span>Downloads</span>
-        </Link>
-
-        <Link
-          className="link"
-          href="https://gitlab.com/9developers/ixibot"
-          target="_blank"
-        >
-          <GitLabIcon />
-          <span>Code</span>
-        </Link>
-      </div>
 
       <h2>About</h2>
 

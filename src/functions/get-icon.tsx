@@ -7,6 +7,7 @@ import {
   DownloadIcon,
   EmailIcon,
   FacebookIcon,
+  ForgejoIcon,
   GitHubIcon,
   GitLabIcon,
   InstagramIcon,
@@ -34,6 +35,8 @@ export function getIcon(iconName?: Readonly<string>): ReactNode {
     return <EmailIcon />;
   } else if ("facebook" === iconName) {
     return <FacebookIcon />;
+  } else if ("forgejo" === iconName) {
+    return <ForgejoIcon />;
   } else if ("github" === iconName) {
     return <GitHubIcon />;
   } else if ("gitlab" === iconName) {
