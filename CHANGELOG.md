@@ -18,6 +18,9 @@ and this project adheres to
 - Point code, download, and organization links to Forgejo
 - Link 9craft to Yggdrasil
 - Upgrade Next.js to 16.5.1, Convex to 1.51.1, and Tailwind CSS to 4.3.5
+- Require Node.js 26 and upgrade `@types/node` to 26.6.11
+- Run the build workflow on a Linux runner, since Turbopack has no native
+  FreeBSD bindings
 
 ### Deprecated
 

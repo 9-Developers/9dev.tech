@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Check and build
-    runs-on: node-26/freebsd/amd64
+    runs-on: node-26/trixie/amd64
     timeout-minutes: 20
     env:
       # Placeholders so env validation and the Convex client pass at build time.
