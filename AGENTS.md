@@ -1,12 +1,12 @@
 # 9dev.tech
 
-Next.js 15.5 App Router site for [9 Developers](https://www.9dev.tech). Hosted on Vercel.
+Next.js 16.5 App Router site for [9 Developers](https://www.9dev.tech). Hosted on Vercel.
 
 ## Quick start
 
 ```bash
 pnpm install
-pnpm dev          # next dev --turbo
+pnpm dev          # next dev (Turbopack)
 pnpm check        # lint + format:check + typecheck (CI gate)
 pnpm lint         # eslint
 pnpm format:write # prettier --write

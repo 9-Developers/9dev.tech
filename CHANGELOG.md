@@ -17,10 +17,14 @@ and this project adheres to
 
 - Point code, download, and organization links to Forgejo
 - Link 9craft to Yggdrasil
+- Upgrade Next.js to 16.5.1, Convex to 1.51.1, and Tailwind CSS to 4.3.5
 
 ### Deprecated
 
 ### Fixed
+
+- Vulnerable dependencies reported by Trivy (Next.js, PostCSS, nanoid, sharp,
+  source-map-js, ws)
 
 ### Removed
 

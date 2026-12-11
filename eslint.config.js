@@ -1,17 +1,13 @@
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
 import { defineConfig } from "eslint/config";
 import pluginImport from "eslint-plugin-import";
 import tseslint from "typescript-eslint";
-
-const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-});
 
 export default defineConfig(
   {
     ignores: [".next", "next-env.d.ts", "src/convex/_generated"],
   },
-  ...compat.extends("next/core-web-vitals"),
+  ...nextVitals,
   {
     files: ["**/*.ts", "**/*.tsx"],
     extends: [

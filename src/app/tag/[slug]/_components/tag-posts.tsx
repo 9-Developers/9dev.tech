@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
 
 import { PAGE_SIZE, Posts, Spinner } from "~/app/_components";
 import { api } from "~/convex/_generated/api";
-import { type Id } from "~/convex/_generated/dataModel";
+import type { Id } from "~/convex/_generated/dataModel";
 
 export function TagPosts({
   tagId,

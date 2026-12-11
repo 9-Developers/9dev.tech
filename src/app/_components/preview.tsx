@@ -4,7 +4,7 @@ import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 
 import { Metadata } from "~/app/_components";
-import { type Doc } from "~/convex/_generated/dataModel";
+import type { Doc } from "~/convex/_generated/dataModel";
 
 export function Preview({
   authors,
