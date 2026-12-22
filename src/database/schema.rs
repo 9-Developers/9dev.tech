@@ -1,10 +1,20 @@
 //! Apply migrations and verify the release's migration history before accepting traffic.
+//!
+//! Migrations newer than this release are accepted, so that the previous release can restart or be
+//! redeployed after a later one has migrated the database.
+
+use std::sync::LazyLock;
 
 use sqlx::{PgPool, migrate::Migrator};
 
 use crate::{Error, Result};
 
-static MIGRATOR: Migrator = sqlx::migrate!();
+static MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
+    let mut migrator = sqlx::migrate!();
+    // `check_history` still rejects unknown migrations that are not newer than this release.
+    migrator.set_ignore_missing(true);
+    migrator
+});
 const BEHIND: &str = "database is not fully migrated; run `nine-dev-tech migrate` for this release";
 const MISMATCH: &str = "database migration history does not match this executable";
 
@@ -14,13 +24,14 @@ const MISMATCH: &str = "database migration history does not match this executabl
 /// Returns an error if a migration fails or the applied history conflicts with this release.
 pub async fn migrate(pool: &PgPool) -> Result<()> {
     MIGRATOR.run(pool).await.map_err(sqlx::Error::from)?;
-    Ok(())
+    check_schema(pool).await
 }
 
 /// Check the applied migration history without modifying the database.
 ///
 /// # Errors
-/// Returns an error if the history cannot be read or does not match this release.
+/// Returns an error if the history cannot be read, or if this release's migrations are not all
+/// applied, unchanged, and in order.
 pub async fn check_schema(pool: &PgPool) -> Result<()> {
     let mut connection = pool.acquire().await?;
     check_history(&mut connection).await
@@ -47,11 +58,11 @@ async fn check_history(connection: &mut sqlx::PgConnection) -> Result<()> {
         .iter()
         .filter(|m| m.migration_type.is_up_migration());
     for row in applied {
-        if !row.success
-            || !expected
-                .next()
-                .is_some_and(|m| m.version == row.version && m.checksum.as_ref() == row.checksum)
-        {
+        // Rows are in version order, so any left once `expected` runs out are newer.
+        let matches = expected
+            .next()
+            .is_none_or(|m| m.version == row.version && m.checksum.as_ref() == row.checksum);
+        if !row.success || !matches {
             return Err(Error::Configuration(MISMATCH.into()));
         }
     }
@@ -88,7 +99,16 @@ mod tests {
     }
 
     #[sqlx::test]
-    async fn requires_an_exact_successful_history(pool: PgPool) -> Result<()> {
+    async fn accepts_successful_migrations_from_a_newer_release(pool: PgPool) -> Result<()> {
+        sqlx::raw_sql("INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (9223372036854775807, 'newer', true, '', 0)")
+            .execute(&pool)
+            .await?;
+        check_schema(&pool).await?;
+        migrate(&pool).await
+    }
+
+    #[sqlx::test]
+    async fn rejects_missing_changed_and_failed_migrations(pool: PgPool) -> Result<()> {
         check_schema(&pool).await?;
         // Use independent transactions so each case starts from the same history.
         for (mutation, message) in [
@@ -101,7 +121,11 @@ mod tests {
                 MISMATCH,
             ),
             (
-                "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (9223372036854775807, 'new release', true, '', 0)",
+                "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (1, 'unknown older', true, '', 0)",
+                MISMATCH,
+            ),
+            (
+                "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (9223372036854775807, 'failed newer', false, '', 0)",
                 MISMATCH,
             ),
             ("UPDATE _sqlx_migrations SET success = false", MISMATCH),

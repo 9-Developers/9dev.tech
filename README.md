@@ -40,7 +40,7 @@ Set these in the environment or in `.env`. Exported variables take precedence.
 | `RUST_LOG`                 | `info`    | Log filter                           |
 
 Run `nine-dev-tech migrate` before starting a new version. The server refuses to
-start when the database schema does not match the executable. `/health` reports
+start when its migrations are missing or do not match the executable. `/health` reports
 whether the database is reachable.
 
 To export logs and metrics to Grafana Cloud, follow the

@@ -28,7 +28,8 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 - `src/page/`: route handlers. Pages extend `templates/base.html`; `section` selects the active
   navigation link.
 - `src/page/project.rs`: project data. A project's image is `public/images/project/<slug>.webp`.
-- `src/database/`: SQLx checked queries. `schema.rs` verifies the migration history at startup.
+- `src/database/`: SQLx checked queries. `schema.rs` verifies at startup that this release's migrations
+  are applied and unchanged, and accepts newer ones.
 - `src/icon.rs`: icon keys that `author_links.icon` accepts. Unknown keys show the website icon.
 - `build.rs`: generates fonts and Catppuccin aliases, compiles CSS, and registers public files.
   Register new files there; a test fails for unregistered ones.
@@ -49,7 +50,9 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 ## Migrations
 
 Never edit an applied migration. The previous release keeps serving while the pre-deploy migration
-runs, so add new structures first and remove old ones in a later release.
+runs, and can restart or be redeployed afterwards. Nothing checks that it is compatible with a newer
+schema, so add new structures first and remove old ones only after the releases that use them can no
+longer be rolled back to.
 
 ## CI and deployment
 
