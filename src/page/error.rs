@@ -2,8 +2,8 @@
 
 use askama::Template;
 use axum::{
-    http::StatusCode,
-    response::{Html, IntoResponse, Response},
+    http::{Method, StatusCode, Uri},
+    response::{Html, IntoResponse, Redirect, Response},
 };
 use tracing::error;
 
@@ -66,7 +66,48 @@ impl IntoResponse for PageError {
     }
 }
 
-/// Fallback for unmatched routes.
-pub async fn not_found() -> PageError {
-    PageError::NotFound
+/// Fallback for unmatched routes. Redirects to the path without its trailing slash, if any.
+pub async fn not_found(method: Method, uri: Uri) -> Response {
+    if matches!(method, Method::GET | Method::HEAD)
+        && let Some(target) = without_trailing_slash(&uri)
+    {
+        return Redirect::permanent(&target).into_response();
+    }
+    PageError::NotFound.into_response()
+}
+
+fn without_trailing_slash(uri: &Uri) -> Option<String> {
+    let path = uri.path();
+    let trimmed = path.trim_end_matches('/');
+    // Browsers read a leading `//` or `/\` as another host.
+    if trimmed.len() == path.len() || trimmed.is_empty() || trimmed[1..].starts_with(['/', '\\']) {
+        return None;
+    }
+    Some(
+        uri.query()
+            .map_or_else(|| trimmed.to_owned(), |query| format!("{trimmed}?{query}")),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trailing_slashes_are_removed_without_leaving_the_site() {
+        for (path, expected) in [
+            ("/blog/", Some("/blog")),
+            ("/blog//?page=2", Some("/blog?page=2")),
+            ("/project/hermod/", Some("/project/hermod")),
+            ("/blog", None),
+            ("/", None),
+            ("//", None),
+            ("//example.com/", None),
+            ("/\\example.com/", None),
+        ] {
+            let uri = Uri::builder().path_and_query(path).build();
+            let target = uri.ok().as_ref().and_then(without_trailing_slash);
+            assert_eq!(target.as_deref(), expected, "{path}");
+        }
+    }
 }

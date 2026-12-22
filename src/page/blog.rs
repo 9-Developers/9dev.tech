@@ -1,9 +1,9 @@
 //! Blog pages.
 
 use askama::Template;
-use axum::extract::{Path, Query, State};
+use axum::extract::{Query, State};
 
-use super::{PAGE_SIZE, PageError, PageQuery, PageResult, Pagination, PostView, render};
+use super::{PAGE_SIZE, PageError, PageQuery, PageResult, Pagination, PostView, Slug, render};
 use crate::{
     AppState,
     database::{count_posts, get_post, list_posts},
@@ -51,7 +51,7 @@ pub async fn blog_index(
 /// # Errors
 /// Returns a 404 page for unknown or unpublished posts, or a 500 page if loading or
 /// rendering fails.
-pub async fn blog_post(State(state): State<AppState>, Path(slug): Path<String>) -> PageResult {
+pub async fn blog_post(State(state): State<AppState>, Slug(slug): Slug) -> PageResult {
     let post = get_post(&state.db_pool, &slug)
         .await?
         .ok_or(PageError::NotFound)?;

@@ -211,7 +211,7 @@
 
   .project {
     @apply grid grid-cols-[4rem_1fr] items-center gap-x-4 gap-y-1 rounded-lg bg-ctp-sky/20 p-4 no-underline;
-    @apply hover:bg-ctp-sky/30 sm:grid-cols-[4rem_1fr_2fr];
+    @apply hover:bg-ctp-sky/30 sm:grid-cols-[4rem_minmax(min-content,1fr)_2fr];
   }
 
   .project img {
@@ -220,6 +220,8 @@
 
   .project h3 {
     @apply mb-0;
+    /* Unlike `anywhere`, this keeps whole words in the column's minimum width. */
+    overflow-wrap: break-word;
   }
 
   .project span {

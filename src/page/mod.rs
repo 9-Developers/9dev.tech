@@ -1,7 +1,11 @@
 //! Page route handlers.
 
 use askama::Template;
-use axum::response::Html;
+use axum::{
+    extract::{FromRequestParts, Path},
+    http::request::Parts,
+    response::Html,
+};
 use chrono::{DateTime, SecondsFormat, Utc};
 use pulldown_cmark::{Parser, html};
 use serde::Deserialize;
@@ -35,6 +39,20 @@ fn render_markdown(text: &str) -> String {
     let mut output = String::new();
     html::push_html(&mut output, Parser::new(text));
     ammonia::clean(&output)
+}
+
+/// A `{slug}` path parameter that is valid `PostgreSQL` text. Anything else is not found.
+pub struct Slug(String);
+
+impl<S: Send + Sync> FromRequestParts<S> for Slug {
+    type Rejection = PageError;
+
+    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Self::Rejection> {
+        match Path::<String>::from_request_parts(parts, state).await {
+            Ok(Path(slug)) if !slug.contains('\0') => Ok(Self(slug)),
+            _ => Err(PageError::NotFound),
+        }
+    }
 }
 
 #[derive(Deserialize)]

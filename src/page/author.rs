@@ -1,11 +1,11 @@
 //! Author profile page.
 
 use askama::Template;
-use axum::extract::{Path, State};
+use axum::extract::State;
 use nine_dev_site_lib::assets::{Asset, icons};
 use tracing::warn;
 
-use super::{PageError, PageResult, render, render_markdown};
+use super::{PageError, PageResult, Slug, render, render_markdown};
 use crate::{
     AppState,
     database::{AuthorLink, get_author, list_author_links},
@@ -49,7 +49,7 @@ impl From<AuthorLink> for LinkView {
 ///
 /// # Errors
 /// Returns a 404 page for unknown authors, or a 500 page if loading or rendering fails.
-pub async fn author(State(state): State<AppState>, Path(slug): Path<String>) -> PageResult {
+pub async fn author(State(state): State<AppState>, Slug(slug): Slug) -> PageResult {
     let author = get_author(&state.db_pool, &slug)
         .await?
         .ok_or(PageError::NotFound)?;

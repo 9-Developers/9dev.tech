@@ -19,6 +19,9 @@ PostgreSQL. `../ixirsii.tech` is the reference for shared conventions.
 Install Tailwind CSS CLI 4.3.5 as `tailwindcss` and `sqlx-cli` 0.9.0. Commit `Cargo.lock`,
 `.sqlx/`, and the generated `public/main.css`; CI rejects stale CSS.
 
+`.env.example` sets `SQLX_OFFLINE=true` because `migrate` must compile before it can create the tables
+that live query checks need. New or changed queries fail to compile until `.sqlx/` is refreshed.
+
 ## Architecture
 
 - `src/main.rs`: startup, configuration, routes, `/health`, and the `migrate` command.

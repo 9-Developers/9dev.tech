@@ -49,12 +49,10 @@ jobs:
           ref: ${{ forgejo.sha }}
 
       - name: Scan source
-        # Askama forms use session-validated hidden tokens, not Django template tags.
         run: >-
           semgrep
           scan
           --config auto
-          --exclude-rule python.django.security.django-no-csrf-token.django-no-csrf-token
           --sarif
           --sarif-output=semgrep.sarif
           --text

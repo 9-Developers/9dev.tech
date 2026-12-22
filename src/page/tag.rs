@@ -1,9 +1,11 @@
 //! Tag pages.
 
 use askama::Template;
-use axum::extract::{Path, Query, State};
+use axum::extract::{Query, State};
 
-use super::{PAGE_SIZE, PageError, PageQuery, PageResult, Pagination, blog::PostListPage, render};
+use super::{
+    PAGE_SIZE, PageError, PageQuery, PageResult, Pagination, Slug, blog::PostListPage, render,
+};
 use crate::{
     AppState,
     database::{TagCount, get_tag, list_posts, list_tags},
@@ -67,7 +69,7 @@ pub async fn tag_index(State(state): State<AppState>) -> PageResult {
 /// rendering fails.
 pub async fn tag_posts(
     State(state): State<AppState>,
-    Path(slug): Path<String>,
+    Slug(slug): Slug,
     Query(query): Query<PageQuery>,
 ) -> PageResult {
     let tag = get_tag(&state.db_pool, &slug)

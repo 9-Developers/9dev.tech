@@ -87,11 +87,25 @@ async fn every_page_renders_without_content(pool: PgPool) -> TestResult {
         "/project/ixibot",
         "/tag/missing",
         "/blog?page=2",
+        "/author/%00",
+        "/blog/%00",
+        "/tag/%00",
+        "/blog/%FF",
     ] {
         let (status, html) = get(&pool, path).await?;
         assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
         assert!(html.contains("This page could not be found."), "{path}");
     }
+    Ok(())
+}
+
+#[sqlx::test]
+async fn trailing_slashes_redirect(pool: PgPool) -> TestResult {
+    let response = routes(AppState { db_pool: pool })
+        .oneshot(Request::get("/blog/?page=2").body(Body::empty())?)
+        .await?;
+    assert_eq!(response.status(), StatusCode::PERMANENT_REDIRECT);
+    assert_eq!(response.headers()[header::LOCATION], "/blog?page=2");
     Ok(())
 }
 
