@@ -1,47 +1,55 @@
 # 9dev.tech
 
-Next.js 16.5 App Router site for [9 Developers](https://www.9dev.tech). Hosted on Vercel.
+Rust 2024 site for [9 Developers](https://9dev.tech): Axum, Askama, HTMX, SQLx, and
+PostgreSQL. `../ixirsii.tech` is the reference for shared conventions.
 
-## Quick start
+## Commands
 
-```bash
-pnpm install
-pnpm dev          # next dev (Turbopack)
-pnpm check        # lint + format:check + typecheck (CI gate)
-pnpm lint         # eslint
-pnpm format:write # prettier --write
-pnpm typecheck    # tsc --noEmit
-```
+| Command | Purpose |
+| --- | --- |
+| `docker compose up -d --wait postgres` | Start local PostgreSQL 18 on `127.0.0.1:55433` |
+| `cargo run -- migrate` | Apply embedded migrations |
+| `docker compose run --rm seed` | Add development fixtures (rerunnable) |
+| `cargo run` | Run the site |
+| `cargo fmt --all -- --check` | Check formatting |
+| `cargo clippy --locked --all-targets -- -D warnings` | Lint |
+| `cargo test --locked --all-targets` | Test; needs `DATABASE_URL` and permission to create databases |
+| `cargo sqlx prepare -- --all-targets` | Refresh `.sqlx/` after changing SQL or migrations |
 
-Env validation (`src/env.js`) uses `@t3-oss/env-nextjs` with Zod. Requires `NEXT_PUBLIC_CONVEX_URL` and `NEXT_PUBLIC_CONVEX_SITE_URL`. Pass `SKIP_ENV_VALIDATION` to bypass.
+Install Tailwind CSS CLI 4.3.5 as `tailwindcss` and `sqlx-cli` 0.9.0. Commit `Cargo.lock`,
+`.sqlx/`, and the generated `public/main.css`; CI rejects stale CSS.
 
 ## Architecture
 
-| Area | Path | Role |
-|------|------|------|
-| Pages | `src/app/` | App Router, RSC-first |
-| Backend | `src/convex/` | Convex query functions (posts, authors, tags) |
-| Providers | `src/providers/` | `ConvexClientProvider`, `ThemeProvider` |
-| Styling | `src/styles/globals.css` | Tailwind 4 + Catppuccin theme |
-| Utilities | `src/functions/` | Icon lookup |
+- `src/main.rs`: startup, configuration, routes, `/health`, and the `migrate` command.
+- `src/page/`: route handlers. Pages extend `templates/base.html`; `section` selects the active
+  navigation link.
+- `src/page/project.rs`: project data. A project's image is `public/images/project/<slug>.webp`.
+- `src/database/`: SQLx checked queries. `schema.rs` verifies the migration history at startup.
+- `src/icon.rs`: icon keys that `author_links.icon` accepts. Unknown keys show the website icon.
+- `build.rs`: generates fonts and Catppuccin aliases, compiles CSS, and registers public files.
+  Register new files there; a test fails for unregistered ones.
+- `nine_dev_site_lib`: palette, theme switcher, icons, HTMX, security headers, and telemetry. It is
+  pinned to a Git commit until a release includes the Forgejo icon.
 
-Path alias `~/*` → `./src/*`.
+## Content rules
 
-## Convex schema (src/convex/schema.ts)
+- Only posts with `published_at` in the past are public. Every public query must apply this.
+- `post_authors.position` is byline order and `author_links.position` is display order. Authors with
+  posts cannot be deleted.
+- `authors.picture` is a file name under `public/images/profile/`.
+- Render Markdown through `render_markdown`, which sanitizes it. Never mark other database text
+  `|safe`.
+- "Load more" is a normal link to the next page. HTMX replaces it with that page's `#posts` children.
+- The CSP allows same-origin resources only, with no inline scripts or styles.
 
-Tables: `dev_authors`, `dev_author_links`, `dev_icons`, `dev_posts`, `dev_post_tags`, `dev_tags`.
-Generated types live in `src/convex/_generated/` (do not edit manually).
-Test data in `src/convex/test-data/` (JSONL files).
+## Migrations
 
-## Code style
+Never edit an applied migration. The previous release keeps serving while the pre-deploy migration
+runs, so add new structures first and remove old ones in a later release.
 
-- **Imports**: grouped `builtin → external → internal → [sibling,parent] → index → object`. Alphabetical within groups. Use inline type imports (`import { type Foo }`). Enforced by `eslint-plugin-import`.
-- **Unused vars**: warn, ignore `_`-prefixed.
-- **Formatting**: Prettier + `prettier-plugin-tailwindcss`.
-- **Commits**: [Semantic commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
+## CI and deployment
 
-## Conventions
-
-- Use `"use client"` only where interactivity is needed (Convex hooks, theme toggle, settings).
-- Components in `src/app/_components/` with barrel `index.ts`.
-- Route groups, page/layout co-location patterns, and `_components/` mirror standard Next.js conventions.
+Forgejo runs `build.yml` on `rust/freebsd/amd64` with PostgreSQL, and `security.yml`. Railway hosting
+is tracked in 9DEV-153. Until that cutover, `9dev.tech` serves the last Next.js deployment on Vercel;
+its builds are turned off.

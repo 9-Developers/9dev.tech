@@ -1,0 +1,281 @@
+@import "tailwindcss" source(none);
+@import "./fonts.generated.css";
+@import "./catppuccin.aliases.css";
+
+@source "../../templates";
+@source "../page/tag.rs";
+
+/*! Third-party license texts and copyright notices: /licenses */
+
+@theme inline {
+  --font-mono: "Source Code Pro", monospace;
+  --font-sans:
+    "Mulish", ui-sans-serif, system-ui, sans-serif, "Noto Color Emoji",
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+@layer base {
+  body {
+    @apply flex min-h-dvh flex-col bg-ctp-base text-ctp-text;
+  }
+
+  a:hover {
+    @apply underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ctp-mauve);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    @apply mb-6 text-4xl font-extrabold sm:text-5xl;
+  }
+
+  h2 {
+    @apply mb-4 text-3xl font-extrabold;
+  }
+
+  h3 {
+    @apply mb-2 text-xl font-bold;
+  }
+
+  h4 {
+    @apply mb-2 text-lg font-bold;
+  }
+
+  h5,
+  h6 {
+    @apply mb-1 text-lg font-semibold;
+  }
+
+  hr {
+    @apply my-4 border-ctp-sky;
+  }
+
+  p {
+    @apply mb-4;
+  }
+
+  pre {
+    @apply mb-4 overflow-x-auto rounded-lg bg-ctp-mantle p-4 font-mono text-sm;
+  }
+
+  :not(pre) > code {
+    @apply rounded-lg bg-ctp-surface0 px-1 py-0.5 font-mono;
+  }
+
+  blockquote {
+    @apply mb-4 border-l-2 border-ctp-sky bg-ctp-surface0 px-6 py-1;
+  }
+
+  blockquote p + p {
+    @apply mt-2;
+  }
+
+  blockquote p {
+    @apply mb-0;
+  }
+}
+
+@layer components {
+  /* Page frame */
+
+  .site-header {
+    @apply mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-ctp-mantle px-4 py-2 md:gap-x-12;
+    @apply shadow-lg/30 shadow-ctp-sky lg:px-[10%];
+  }
+
+  .site-header a {
+    @apply no-underline;
+  }
+
+  .site-title {
+    @apply text-3xl font-extrabold sm:text-5xl;
+  }
+
+  .site-nav {
+    @apply order-last flex w-full font-semibold md:order-none md:w-auto md:grow;
+  }
+
+  .site-nav a {
+    @apply flex min-h-11 flex-1 items-center justify-center rounded-lg hover:bg-ctp-sky/20;
+  }
+
+  .site-nav .active {
+    @apply bg-ctp-sky/20;
+  }
+
+  .settings {
+    --nd-theme-surface: var(--ctp-mantle);
+    --nd-theme-text: var(--ctp-text);
+    @apply flex items-center gap-1;
+  }
+
+  .settings > a {
+    @apply flex size-11 items-center justify-center rounded-lg hover:bg-ctp-sky/20;
+  }
+
+  main {
+    @apply mb-8 flex w-full grow flex-col px-4 lg:px-[10%];
+  }
+
+  .site-footer {
+    @apply bg-ctp-mantle px-4 py-4 text-sm lg:px-[10%];
+  }
+
+  .button {
+    @apply inline-block rounded-lg bg-ctp-surface0 px-3 py-2 no-underline transition-colors;
+    @apply hover:bg-ctp-surface2;
+  }
+
+  .error-page {
+    @apply flex grow flex-col items-center justify-center text-center;
+  }
+
+  /* Rendered Markdown */
+
+  .prose-content {
+    overflow-wrap: anywhere;
+  }
+
+  .prose-content a,
+  main > p a {
+    @apply underline decoration-ctp-sky underline-offset-4;
+  }
+
+  .prose-content :is(ul, ol) {
+    @apply mb-4 pl-6;
+  }
+
+  .prose-content ul {
+    @apply list-disc;
+  }
+
+  .prose-content ol {
+    @apply list-decimal;
+  }
+
+  .prose-content img {
+    @apply h-auto max-w-full;
+  }
+
+  /* Home page */
+
+  .about {
+    @apply flex flex-col gap-8 md:flex-row md:gap-0 md:divide-x md:divide-dashed md:divide-ctp-sky;
+  }
+
+  .about-column {
+    @apply flex-1 md:px-4;
+  }
+
+  .about-column .nd-icon-link {
+    @apply rounded-lg p-2 no-underline hover:bg-ctp-sky/30;
+  }
+
+  .about-projects {
+    @apply flex flex-col gap-4;
+  }
+
+  /* Cards */
+
+  .content-grid {
+    @apply mb-8 grid gap-4 md:grid-cols-2;
+  }
+
+  .content-cell {
+    @apply flex min-w-0 flex-col rounded-lg bg-ctp-sky/20 p-4;
+  }
+
+  .content-cell h2 {
+    @apply mb-2 text-xl font-bold;
+  }
+
+  .content-cell .metadata {
+    @apply mt-auto mb-0;
+  }
+
+  .load-more {
+    @apply col-span-full mb-0;
+  }
+
+  .project {
+    @apply grid grid-cols-[4rem_1fr] items-center gap-x-4 gap-y-1 rounded-lg bg-ctp-sky/20 p-4 no-underline;
+    @apply hover:bg-ctp-sky/30 sm:grid-cols-[4rem_1fr_2fr];
+  }
+
+  .project img {
+    @apply row-span-2 sm:row-span-1;
+  }
+
+  .project h3 {
+    @apply mb-0;
+  }
+
+  .project span {
+    @apply sm:text-end;
+  }
+
+  /* Links and metadata */
+
+  .links {
+    @apply mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .link,
+  .nd-icon-link {
+    @apply flex items-center gap-2;
+    overflow-wrap: anywhere;
+  }
+
+  .link svg,
+  .nd-icon-link svg {
+    @apply shrink-0;
+  }
+
+  .links a,
+  .metadata a {
+    color: var(--link);
+  }
+
+  .metadata {
+    @apply mb-8 grid grid-cols-[max-content_1fr] gap-x-2 text-sm;
+  }
+
+  .author-name {
+    @apply mb-4 flex flex-col items-center gap-4 sm:flex-row;
+  }
+
+  .author-name h1 {
+    @apply mb-0;
+  }
+
+  .author-name img {
+    @apply rounded-full;
+  }
+
+  .tags {
+    @apply flex flex-wrap items-center justify-center gap-2;
+  }
+}
+
+@layer theme {
+  :root {
+    --link: var(--ctp-sky);
+  }
+
+  /* Sky is too light for small text on Latte's background. */
+  [data-theme="latte"] {
+    --link: var(--ctp-blue);
+  }
+}

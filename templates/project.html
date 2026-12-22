@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ project.name }}</h1>
+
+<img class="mb-4" src="{{ project.image() }}" alt="{{ project.name }} logo" width="192" height="192">
+
+{% if project.in_development %}
+<p><strong class="text-ctp-red">{{ project.name }} is still in development!</strong></p>
+{% endif %}
+
+{% if !project.links.is_empty() %}
+<div class="links">
+  {% for link in project.links %}{{ IconLink::new(link.url, link.icon, link.label)?|safe }}{% endfor %}
+</div>
+{% endif %}
+
+<h2>About</h2>
+
+<p>{{ project.summary }}</p>
+
+{% for (name, description) in project.components %}
+<h3>{{ name }}</h3>
+
+<p>{{ description }}</p>
+{% endfor %}
+{% endblock %}

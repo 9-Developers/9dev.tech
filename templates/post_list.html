@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if pagination.current > 1 %}
+<p><a class="button" href="{{ pagination.path }}?page={{ pagination.current - 1 }}">Newer posts</a></p>
+{% endif %}
+
+{% if posts.is_empty() %}
+<p>Nothing here...</p>
+{% else %}
+<div class="content-grid" id="posts">
+  {% for post in posts %}
+  <article class="content-cell">
+    <h2><a href="/blog/{{ post.slug }}">{{ post.title }}</a></h2>
+    <div class="prose-content">{{ post.html|safe }}</div>
+    {% include "post_metadata.html" %}
+  </article>
+  {% endfor %}
+  {% if pagination.current < pagination.total %}
+  <!-- HTMX replaces this link with the next page's posts and its own link. -->
+  <p class="load-more" id="load-more">
+    <a
+      class="button"
+      href="{{ pagination.path }}?page={{ pagination.current + 1 }}"
+      hx-get="{{ pagination.path }}?page={{ pagination.current + 1 }}"
+      hx-select="#posts > *"
+      hx-swap="outerHTML"
+      hx-target="#load-more"
+    >Load more</a>
+  </p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="author-name">
+  {% if let Some(url) = picture %}<img src="{{ url }}" alt="" width="192" height="192">{% endif %}
+  <h1>{{ title }}</h1>
+</div>
+
+<h2>About</h2>
+
+<div class="prose-content">{{ about|safe }}</div>
+
+{% if !links.is_empty() %}
+<h2>Links</h2>
+
+<ul class="links">
+  {% for link in links %}
+  <li>
+    {% if let Some(url) = link.url %}
+    <a class="link" href="{{ url }}" target="_blank" rel="noopener noreferrer me">
+      <svg width="24" height="24" aria-hidden="true"><use href="{{ link.icon.url }}#icon"></use></svg>
+      <span>{{ link.label }}</span>
+    </a>
+    {% else %}
+    <span class="link">
+      <svg width="24" height="24" aria-hidden="true"><use href="{{ link.icon.url }}#icon"></use></svg>
+      <span>{{ link.label }}</span>
+    </span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

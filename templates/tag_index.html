@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if tags.is_empty() %}
+<p>Nothing here...</p>
+{% else %}
+<ul class="tags">
+  {% for view in tags %}
+  <li><a class="{{ view.color }} {{ view.size }}" href="/tag/{{ view.tag.slug }}">{{ view.tag.name }} ({{ view.tag.count }})</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

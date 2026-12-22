@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article>
+  <h1>{{ post.title }}</h1>
+  <div class="prose-content">{{ post.html|safe }}</div>
+  {% include "post_metadata.html" %}
+</article>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>About</h1>
+
+<p>Production ready open source software. /s</p>
+
+<p>
+  All 9 Developers software is open source under the
+  <a href="https://opensource.org/license/bsd-3-clause" target="_blank" rel="noopener noreferrer">BSD 3-Clause</a>
+  license.
+</p>
+
+<hr>
+
+<div class="about">
+  <section class="about-column">
+    <h2 class="md:text-end">Projects</h2>
+
+    <div class="about-projects">
+      {% for project in projects %}{% include "project_card.html" %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="about-column">
+    <h2>Links</h2>
+
+    {{ nine_dev_site_lib::icon_link::IconLink::new(
+      "https://discord.gg/KTgshSbEUU",
+      &nine_dev_site_lib::assets::icons::DISCORD,
+      "Discord"
+    )?|safe }}
+    {{ nine_dev_site_lib::icon_link::IconLink::new(
+      "https://git.9dev.tech/9-Developers",
+      &nine_dev_site_lib::assets::icons::FORGEJO,
+      "Forgejo"
+    )?|safe }}
+  </section>
+</div>
+{% endblock %}

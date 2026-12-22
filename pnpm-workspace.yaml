@@ -1,8 +1,0 @@
-allowBuilds:
-  esbuild: false
-  sharp: false
-  unrs-resolver: false
-
-overrides:
-  ws: ^8.23.1
-  source-map-js: ^1.2.2

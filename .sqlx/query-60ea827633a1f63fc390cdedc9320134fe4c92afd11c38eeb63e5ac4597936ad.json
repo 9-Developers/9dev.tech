@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.name, t.slug, COUNT(p.id) AS \"count!\"\n           FROM tags t\n           LEFT JOIN post_tags pt ON pt.tag_id = t.id\n           LEFT JOIN posts p ON p.id = pt.post_id AND p.published_at <= NOW()\n           WHERE t.slug = $1\n           GROUP BY t.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "tags",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "slug",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "tags",
+            "name": "slug"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "60ea827633a1f63fc390cdedc9320134fe4c92afd11c38eeb63e5ac4597936ad"
+}

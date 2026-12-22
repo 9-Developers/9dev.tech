@@ -1,21 +1,28 @@
 name: Build
 
 on:
-  pull_request:
   push:
     branches:
-      - main
+      - "**"
   workflow_call:
 
 jobs:
-  build:
-    name: Check and build
-    runs-on: node-26/trixie/amd64
+  rust:
+    name: Rust
+    runs-on: rust/freebsd/amd64
     timeout-minutes: 20
+
     env:
-      # Placeholders so env validation and the Convex client pass at build time.
-      NEXT_PUBLIC_CONVEX_SITE_URL: https://ci-placeholder.convex.site
-      NEXT_PUBLIC_CONVEX_URL: https://ci-placeholder.convex.cloud
+      DATABASE_URL: postgres://ninedev:ninedev_test@postgres:5432/ninedev
+
+    services:
+      postgres:
+        image: git.9dev.tech/9-developers/postgres:18-freebsd15.1-r1
+        env:
+          POSTGRES_USER: ninedev
+          POSTGRES_PASSWORD: ninedev_test
+          POSTGRES_DB: ninedev
+
     steps:
       - name: Check out repository
         uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -23,11 +30,58 @@ jobs:
           persist-credentials: false
           ref: ${{ forgejo.sha }}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install build and telemetry test tools
+        run: |
+          pkg install -y python3 devel/py-opentelemetry-proto
+          npm install --no-save --no-package-lock @tailwindcss/cli@4.3.5 tailwindcss@4.3.5
+          echo "$PWD/node_modules/.bin" >> "$FORGEJO_PATH"
 
-      - name: Check
-        run: pnpm check
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Wait for PostgreSQL over the job network
+        shell: sh
+        run: |
+          set -eu
+          pkg install -y postgresql18-client
+          export PGCONNECT_TIMEOUT=2
+          for attempt in $(jot 30); do
+            if [ "$(psql -XAt "$DATABASE_URL" -c 'SELECT 1')" = 1 ]; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "PostgreSQL did not answer SELECT 1 after 30 attempts" >&2
+          exit 1
+
+      - name: Prepare database for SQLx compile-time checks
+        run: |
+          cargo install sqlx-cli --version 0.9.0 --locked --no-default-features --features postgres
+          cargo sqlx migrate run
+
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --locked --all-targets
 
       - name: Build
-        run: pnpm build
+        run: cargo build --locked
+
+      - name: Check generated CSS
+        run: git diff --exit-code --stat -- public/main.css
+
+      - name: Check local OTLP export
+        env:
+          # scripts/check_otlp.py from nine_dev_site_lib-v0.12.0.
+          OTLP_CHECK_BLOB: da577f8b48f426a5c1d45854448b0afa058e3f2d
+        run: |
+          git fetch --no-tags --no-write-fetch-head --depth=1 https://git.9dev.tech/9-Developers/9dev-site-lib.git "$OTLP_CHECK_BLOB"
+          git cat-file blob "$OTLP_CHECK_BLOB" > "$RUNNER_TEMP/check_otlp.py"
+          python3 "$RUNNER_TEMP/check_otlp.py" --server target/debug/nine-dev-tech --service 9dev.tech \
+            --get /blog /blog 200 \
+            --get '/blog/private-input?private-input=value' '/blog/{slug}' 404 \
+            --get /site.webmanifest static 200 \
+            --get /static/private-input static 404 \
+            --get /private-input unmatched 404 \
+            --request PUT /blog '' /blog 405

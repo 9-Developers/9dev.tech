@@ -10,27 +10,30 @@ and this project adheres to
 
 ### Added
 
+- Posts with several authors, shown in byline order
+- Ordered author links
+- Open-source licenses page
 - Forgejo icon
 - Forgejo Actions build and security workflows
 
 ### Changed
 
+- Rewrite the site in Rust with Axum, Askama, HTMX, and PostgreSQL
+- Rename 9craft to Yggdrasil and Ixibot to Hermod, including their page URLs
+- Load more posts without JavaScript through page links
+- Show dates in UTC
+- Self-host the Mulish and Source Code Pro fonts
 - Point code, download, and organization links to Forgejo
-- Link 9craft to Yggdrasil
-- Upgrade Next.js to 16.5.1, Convex to 1.51.1, and Tailwind CSS to 4.3.5
-- Require Node.js 26 and upgrade `@types/node` to 26.6.11
-- Run the build workflow on a Linux runner, since Turbopack has no native
-  FreeBSD bindings
-
-### Deprecated
 
 ### Fixed
 
-- Vulnerable dependencies reported by Trivy (Next.js, PostCSS, nanoid, sharp,
-  source-map-js, ws)
+- Wrong alternative text on project logos and author pictures
+- Header and project layout on small screens
 
 ### Removed
 
+- Next.js, Convex, and Vercel analytics
+- 9craft.tech link; the site was never published
 - GitLab pipeline
 - Ixibot code and download links; the Hermod repository is private
 - Contributing guide and code of conduct

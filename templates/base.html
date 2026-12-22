@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="9 Developers software">
+    <!-- Keep full error pages out of HTMX targets. -->
+    <meta name="htmx-config" content='{"noSwap":[204,304,"4xx","5xx"]}'>
+    <title>{% if !title.is_empty() %}{{ title }} | {% endif %}9 Developers</title>
+    <link rel="icon" href="{{ crate::static_assets::static_url("favicon.ico") }}" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="{{ crate::static_assets::static_url("favicon-96x96.png") }}" sizes="96x96" type="image/png">
+    <link rel="apple-touch-icon" href="{{ crate::static_assets::static_url("apple-touch-icon.png") }}" sizes="180x180">
+    <link rel="manifest" href="{{ crate::static_assets::static_url("site.webmanifest") }}">
+    <script src="{{ nine_dev_site_lib::switcher::JS.url }}"></script>
+    <link rel="stylesheet" href="{{ nine_dev_site_lib::assets::theme::PALETTE.url }}">
+    <link rel="stylesheet" href="{{ nine_dev_site_lib::switcher::CSS.url }}">
+    <link rel="stylesheet" href="{{ crate::static_assets::static_url("main.css") }}">
+    <script defer src="{{ nine_dev_site_lib::assets::htmx::JS.url }}"></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="/">9 Developers</a>
+
+      <nav class="site-nav" aria-label="Main">
+        <a href="/blog"{% if section == "blog" %} class="active"{% endif %}>Blog</a>
+        <a href="/project"{% if section == "project" %} class="active"{% endif %}>Projects</a>
+      </nav>
+
+      <div class="settings">
+        {{ nine_dev_site_lib::icon_link::IconLink::new(
+          "https://discord.gg/KTgshSbEUU",
+          &nine_dev_site_lib::assets::icons::DISCORD,
+          "Join the Discord community"
+        )?.icon_only()|safe }}
+        {{ nine_dev_site_lib::icon_link::IconLink::new(
+          "https://git.9dev.tech/9-Developers",
+          &nine_dev_site_lib::assets::icons::FORGEJO,
+          "9 Developers on Forgejo"
+        )?.icon_only()|safe }}
+        {{ nine_dev_site_lib::switcher::ThemeSwitcher::default()|safe }}
+      </div>
+    </header>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+      <a href="/licenses">Open-source licenses</a>
+    </footer>
+  </body>
+</html>
