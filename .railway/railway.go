@@ -22,8 +22,8 @@ func Railway(ctx railway.Context) railway.Project {
 		origins = "https://beta.9dev.tech"
 	case "production":
 		branch = "production"
-		// Until the DNS switch, also list the generated Railway domain here.
-		origins = "https://9dev.tech"
+		// Remove the generated Railway domain after the DNS switch.
+		origins = "https://9dev.tech,https://9devtech-production.up.railway.app"
 	default:
 		panic("9dev.tech infrastructure supports only staging and production")
 	}

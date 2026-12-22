@@ -81,10 +81,13 @@ reachable.
 | Environment | Branch | Domain |
 | --- | --- | --- |
 | `staging` | `main` | `beta.9dev.tech` |
-| `production` | `production` | `9dev.tech`, after the cutover |
+| `production` | `production` | `9devtech-production.up.railway.app` until the cutover, then `9dev.tech` |
 
 The cutover is tracked in 9DEV-153. Until then, `9dev.tech` serves the last Next.js deployment on
-Vercel; its builds are turned off, and production is not provisioned on Railway.
+Vercel; its builds are turned off.
+
+Railway deploys even when Forgejo's checks fail, so move `production` only to a commit on `main` that
+passed them.
 
 `.railway/railway.go` defines the app and Postgres in both environments. Nothing applies it
 automatically. After changing it, test it, read the plan, then apply it:
