@@ -71,6 +71,35 @@ longer be rolled back to.
 
 ## CI and deployment
 
-Forgejo runs `build.yml` on `rust/freebsd/amd64` with PostgreSQL, and `security.yml`. Railway hosting
-is tracked in 9DEV-153. Until that cutover, `9dev.tech` serves the last Next.js deployment on Vercel;
-its builds are turned off.
+Forgejo runs `build.yml` on `rust/freebsd/amd64` with PostgreSQL, and `security.yml`. These checks do
+not gate Railway deployments.
+
+Railway builds the GitHub mirror with Railpack; `railpack.json` installs the Tailwind CLI. The build
+also downloads `nine_dev_site_lib` from `git.9dev.tech`, so it fails while Forgejo is not publicly
+reachable.
+
+| Environment | Branch | Domain |
+| --- | --- | --- |
+| `staging` | `main` | `beta.9dev.tech` |
+| `production` | `production` | `9dev.tech`, after the cutover |
+
+The cutover is tracked in 9DEV-153. Until then, `9dev.tech` serves the last Next.js deployment on
+Vercel; its builds are turned off, and production is not provisioned on Railway.
+
+`.railway/railway.go` defines the app and Postgres in both environments. Nothing applies it
+automatically. After changing it, test it, read the plan, then apply it:
+
+```sh
+(cd .railway && go test ./...)
+railway link --project ba548c83-4c96-49c4-8c84-2df538de8982 --environment staging
+railway config plan --environment staging
+railway config apply --environment staging
+```
+
+- The file owns every variable on the app. An apply deletes variables that it does not declare. The
+  `OTEL_*` values are set in the dashboard and preserved.
+- Domains are not in the file, because Railway cannot register them from it. Add them with
+  `railway domain <domain> --port 8080`, then create the DNS records it prints. Expect some 526 errors
+  for a few minutes while the certificate is issued.
+- Never give the app a TCP proxy. Login limits trust the client address set by Railway's HTTP edge.
+- After a failed build, use `railway redeploy --from-source`; a plain redeploy needs an existing image.
