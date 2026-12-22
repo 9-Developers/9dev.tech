@@ -6,7 +6,7 @@ use axum::{
     http::request::Parts,
     response::Html,
 };
-use chrono::{DateTime, SecondsFormat, TimeDelta, Utc};
+use chrono::{DateTime, SecondsFormat, Utc};
 use pulldown_cmark::{Parser, html};
 use serde::Deserialize;
 
@@ -130,8 +130,8 @@ impl From<Post> for PostView {
             published: post.published_at.into(),
             updated: post
                 .updated_at
-                // Ignore edits to a draft, including the one that published it.
-                .filter(|updated| *updated - post.published_at >= TimeDelta::minutes(1))
+                // Ignore edits to a draft. "Publish now" stores one time in both columns.
+                .filter(|updated| *updated > post.published_at)
                 .map(Into::into),
             authors: post.authors,
             tags: post.tags,

@@ -256,7 +256,12 @@ async fn admin_routes_require_login_a_token_and_an_allowed_origin(pool: PgPool) 
         .await?;
     let token = std::mem::replace(&mut admin.token, "wrong".to_owned());
     for path in posts {
-        let fields = [("name", "Changed"), ("title", "Changed"), ("body", "B")];
+        let fields = [
+            ("name", "Changed"),
+            ("title", "Changed"),
+            ("body", "B"),
+            ("version", ""),
+        ];
         let reply = admin.post(path, &fields).await?;
         assert_eq!(reply.status, StatusCode::FORBIDDEN, "{path}");
     }
@@ -469,9 +474,19 @@ async fn publishing_a_draft_does_not_mark_it_as_updated(pool: PgPool) -> TestRes
     let html = to_bytes(response.into_body(), usize::MAX).await?;
     assert!(!String::from_utf8_lossy(&html).contains("Updated on:"));
 
-    sqlx::raw_sql("UPDATE posts SET updated_at = published_at + INTERVAL '1 hour'")
-        .execute(&pool)
-        .await?;
+    let version = self::version(&ann, id).await?;
+    let date: String = sqlx::query_scalar(
+        "SELECT TO_CHAR(published_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI') FROM posts",
+    )
+    .fetch_one(&pool)
+    .await?;
+    let edit = [
+        ("title", "Post"),
+        ("body", "Fixed"),
+        ("published_at", &date),
+        ("version", &version),
+    ];
+    ann.post(&format!("/admin/posts/{id}"), &edit).await?;
     let response = ann.app.clone().oneshot(public_page()?).await?;
     let html = to_bytes(response.into_body(), usize::MAX).await?;
     assert!(String::from_utf8_lossy(&html).contains("Updated on:"));
@@ -512,8 +527,12 @@ async fn unpublishing_hides_a_post_and_can_be_undone(pool: PgPool) -> TestResult
     let edit = [("title", "Post"), ("body", "Fixed"), ("version", &version)];
     assert_eq!(bob.post(&path, &edit).await?.status, StatusCode::SEE_OTHER);
     let republish = format!("{path}/republish");
+    let stale = ann.post(&republish, &[("version", &version)]).await?;
+    assert_eq!(stale.status, StatusCode::CONFLICT);
+    assert!(stale.html.contains("bob changed this post"));
+    let version = self::version(&ann, post_id(&pool, "post").await?).await?;
     assert_eq!(
-        ann.post(&republish, &[]).await?.status,
+        ann.post(&republish, &[("version", &version)]).await?.status,
         StatusCode::SEE_OTHER
     );
     let date: String = sqlx::query_scalar(
@@ -613,7 +632,11 @@ async fn admins_change_only_their_own_profile(pool: PgPool) -> TestResult {
         assert_eq!(reply.status, StatusCode::UNPROCESSABLE_ENTITY);
         assert!(reply.html.contains("role=\"alert\""));
     }
+    sqlx::raw_sql("UPDATE author_links SET icon = 'retired' WHERE icon = 'github'")
+        .execute(&pool)
+        .await?;
     let page = ann.get("/admin/profile").await?.html;
+    assert!(page.contains("value=\"website\" selected"));
     assert!(page.contains("Ann Renamed") && !page.contains("<script>alert(1)"));
     Ok(())
 }
@@ -636,6 +659,15 @@ async fn tags_can_be_added_renamed_and_deleted(pool: PgPool) -> TestResult {
         .fetch_one(&pool)
         .await?;
     let path = format!("/admin/tags/{id}");
+    ann.post("/admin/tags", &[("name", "Taken")]).await?;
+    let rejected = ann
+        .post(&path, &[("name", "Kept name"), ("slug", "taken")])
+        .await?;
+    assert_eq!(rejected.status, StatusCode::CONFLICT);
+    assert!(rejected.html.contains("value=\"Kept name\""));
+    sqlx::raw_sql("DELETE FROM tags WHERE slug = 'taken'")
+        .execute(&pool)
+        .await?;
     let renamed = ann.post(&path, &[("name", "Rust"), ("slug", "")]).await?;
     assert_eq!(renamed.status, StatusCode::SEE_OTHER);
     let slug: String = sqlx::query_scalar("SELECT slug FROM tags")

@@ -50,7 +50,15 @@ pub async fn admin_tags(
     State(state): State<AppState>,
     session: AdminSession,
 ) -> Result<Response, PageError> {
-    render_tags(&state, &session, StatusCode::OK, None, TagForm::default()).await
+    render_tags(
+        &state,
+        &session,
+        StatusCode::OK,
+        None,
+        None,
+        TagForm::default(),
+    )
+    .await
 }
 
 /// Create a tag.
@@ -67,14 +75,22 @@ pub async fn create_tag(
         Ok(values) => values,
         Err(error) => {
             let status = StatusCode::UNPROCESSABLE_ENTITY;
-            return render_tags(&state, &session, status, Some(error), form).await;
+            return render_tags(&state, &session, status, Some(error), None, form).await;
         }
     };
     match database::create_tag(&state.db_pool, &name, &slug).await {
         Ok(()) => Ok(Redirect::to(TAGS_ROUTE).into_response()),
         Err(error) => {
             let message = conflict(error)?;
-            render_tags(&state, &session, StatusCode::CONFLICT, Some(message), form).await
+            render_tags(
+                &state,
+                &session,
+                StatusCode::CONFLICT,
+                Some(message),
+                None,
+                form,
+            )
+            .await
         }
     }
 }
@@ -99,7 +115,7 @@ pub async fn update_tag(
             Err(error) => (StatusCode::CONFLICT, conflict(error)?),
         },
     };
-    render_tags(&state, &session, status, Some(message), TagForm::default()).await
+    render_tags(&state, &session, status, Some(message), Some(id), form).await
 }
 
 /// Delete a tag.
@@ -136,18 +152,28 @@ fn conflict(error: Error) -> Result<String, PageError> {
     }
 }
 
+/// Show the tags with a rejected form's values, in the tag with `rejected_id` or the new tag.
 async fn render_tags(
     state: &AppState,
     session: &AdminSession,
     status: StatusCode,
     error: Option<String>,
-    form: TagForm,
+    rejected_id: Option<i64>,
+    mut form: TagForm,
 ) -> Result<Response, PageError> {
+    let mut tags = list_all_tags(&state.db_pool).await?;
+    if let Some(id) = rejected_id {
+        let form = std::mem::take(&mut form);
+        if let Some(tag) = tags.iter_mut().find(|tag| tag.id == id) {
+            tag.name = form.name;
+            tag.slug = form.slug;
+        }
+    }
     let page = TagsPage {
         section: "",
         title: "Tags",
         admin: AdminView::new(session).await?,
-        tags: list_all_tags(&state.db_pool).await?,
+        tags,
         error,
         new_name: form.name,
         new_slug: form.slug,

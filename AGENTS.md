@@ -49,10 +49,12 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 - Each admin has exactly one author. The server sets a new post's author to the signed-in admin; never
   take an author from a form. Editing never changes `post_authors`.
 - Any admin can change any post, but only their own profile.
-- Every change to a post sets `updated_at` and `updated_by`. `updated_at` is also the version that
+- Every change to a post sets `updated_at` and `updated_by`. Renaming or deleting a tag does not count,
+  or every tagged post would show a new update date. `updated_at` is also the version that
   detects conflicting edits. Show `updated_by` only in the admin.
 - Unpublishing moves `published_at` to `previously_published_at` so that it can be restored.
-- Log unpublishing, republishing, and deletion to `AUDIT_TARGET` with the admin and post title.
+- Log unpublishing, republishing, and deletion to `AUDIT_TARGET` with the admin and post title,
+  including when saving the editor hides or restores a post.
 - Every admin form that changes data must check its CSRF token in the handler.
 - `authors.picture` is a file name under `public/images/profile/`.
 - Render Markdown through `render_markdown`, which sanitizes it. Never mark other database text

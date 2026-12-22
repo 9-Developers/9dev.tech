@@ -105,6 +105,7 @@
   <p>This post was unpublished. Its publish date was <time datetime="{{ date.machine }}">{{ date.human }}</time>.</p>
   <form action="/admin/posts/{{ post.id }}/republish" method="post">
     <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <input type="hidden" name="version" value="{{ form.version }}">
     <button class="button" type="submit">Restore publish date</button>
   </form>
   {% endif %}

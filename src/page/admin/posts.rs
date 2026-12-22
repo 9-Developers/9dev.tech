@@ -19,7 +19,7 @@ use crate::{
     AdminSession, AppState,
     csrf::{self, CsrfForm},
     database::{
-        self, PostFields, PostStatus, PostSummary, StoredPost, StoredTag, count_all_posts,
+        self, Admin, PostFields, PostStatus, PostSummary, StoredPost, StoredTag, count_all_posts,
         get_stored_post, list_all_posts, list_all_tags, republish_post, unpublish_post,
     },
     observability::AUDIT_TARGET,
@@ -314,7 +314,8 @@ async fn save(
 
     let published_at = stored.as_ref().and_then(|post| post.published_at);
     let slug = slug_or_generated(&form.slug, &form.title);
-    let published_at = match validate(&form, &slug, published_at) {
+    let now = Utc::now();
+    let published_at = match validate(&form, &slug, published_at, now) {
         Ok(published_at) => published_at,
         Err(errors) => {
             let status = StatusCode::UNPROCESSABLE_ENTITY;
@@ -328,6 +329,7 @@ async fn save(
         preview: Some(form.preview.trim()).filter(|preview| !preview.is_empty()),
         published_at,
         tag_ids: &form.tag_ids,
+        saved_at: now,
     };
 
     let admin = signed_in(session)?;
@@ -342,7 +344,17 @@ async fn save(
         }
     };
     match result {
-        Ok(Some(id)) => Ok(Redirect::to(&format!("/admin/posts/{id}/edit?saved")).into_response()),
+        Ok(Some(id)) => {
+            // Saving can hide or restore a post too. The first publication is not logged.
+            if let Some(post) = &stored {
+                let was_visible = post.published_at.is_some();
+                let restored = !was_visible && post.previously_published_at.is_some();
+                if was_visible != published_at.is_some() && (was_visible || restored) {
+                    log_visibility(admin, id, fields.title, restored);
+                }
+            }
+            Ok(Redirect::to(&format!("/admin/posts/{id}/edit?saved")).into_response())
+        }
         Ok(None) => {
             errors.form = Some(conflict_message(None));
             render_form(
@@ -385,6 +397,7 @@ fn validate(
     form: &PostForm,
     slug: &str,
     stored_date: Option<DateTime<Utc>>,
+    now: DateTime<Utc>,
 ) -> Result<Option<DateTime<Utc>>, Box<PostErrors>> {
     let mut errors = PostErrors {
         form: None,
@@ -405,7 +418,7 @@ fn validate(
 
     let input = form.published_at.trim();
     let published_at = if form.publish_now.is_some() {
-        Some(Utc::now())
+        Some(now)
     } else if input == date_input(stored_date) {
         // The input drops seconds, so an unchanged value keeps the exact stored date.
         stored_date
@@ -488,28 +501,60 @@ pub async fn unpublish(
     let title = unpublish_post(&state.db_pool, id, admin.id)
         .await?
         .ok_or(PageError::NotFound)?;
-    info!(target: AUDIT_TARGET, event = "post_unpublished", admin = admin.username, post_id = id, title, "post unpublished");
+    log_visibility(admin, id, &title, false);
     Ok(Redirect::to(&format!("/admin/posts/{id}/edit?saved")))
+}
+
+/// The restore button's form.
+#[derive(Deserialize)]
+pub struct RepublishForm {
+    csrf_token: String,
+    version: String,
 }
 
 /// Undo [`unpublish`].
 ///
 /// # Errors
 /// Returns a 403 page for an invalid token, a 404 page if there is no such unpublished post, or a
-/// 500 page if saving fails.
+/// 500 page if loading, saving or rendering fails. Shows the editor again if the post changed.
 pub async fn republish(
     State(state): State<AppState>,
     session: AdminSession,
     Path(id): Path<i64>,
-    SimpleForm(form): SimpleForm<CsrfForm>,
-) -> Result<Redirect, PageError> {
+    SimpleForm(form): SimpleForm<RepublishForm>,
+) -> Result<Response, PageError> {
     check_token(&session, &form.csrf_token).await?;
     let admin = signed_in(&session)?;
-    let title = republish_post(&state.db_pool, id, admin.id)
+    let post = get_stored_post(&state.db_pool, id)
         .await?
         .ok_or(PageError::NotFound)?;
-    info!(target: AUDIT_TARGET, event = "post_republished", admin = admin.username, post_id = id, title, "post republished");
-    Ok(Redirect::to(&format!("/admin/posts/{id}/edit?saved")))
+    if form.version != version(&post) {
+        let errors = PostErrors {
+            form: Some(format!(
+                "{} changed this post after you opened it. Review it, then try again.",
+                post.updated_by.as_deref().unwrap_or("Another admin")
+            )),
+            ..PostErrors::default()
+        };
+        let form = PostForm::from(&post);
+        let status = StatusCode::CONFLICT;
+        return render_form(&state, &session, status, Some(post), form, errors, false).await;
+    }
+    let title = republish_post(&state.db_pool, id, admin.id, post.updated_at)
+        .await?
+        .ok_or(PageError::NotFound)?;
+    log_visibility(admin, id, &title, true);
+    Ok(Redirect::to(&format!("/admin/posts/{id}/edit?saved")).into_response())
+}
+
+/// Log that a post was hidden or restored.
+fn log_visibility(admin: &Admin, post_id: i64, title: &str, restored: bool) {
+    let admin = &admin.username;
+    if restored {
+        info!(target: AUDIT_TARGET, event = "post_republished", admin, post_id, title, "post republished");
+    } else {
+        info!(target: AUDIT_TARGET, event = "post_unpublished", admin, post_id, title, "post unpublished");
+    }
 }
 
 /// Delete a post permanently.
@@ -552,7 +597,7 @@ mod tests {
                 published_at: input.to_owned(),
                 ..form()
             };
-            validate(&form, "title", stored)
+            validate(&form, "title", stored, Utc::now())
         };
         assert_eq!(with_date(&date_input(stored)), Ok(stored));
         assert_eq!(with_date(" "), Ok(None));
@@ -574,20 +619,20 @@ mod tests {
 
     #[test]
     fn validation_reports_every_invalid_field() {
-        assert_eq!(validate(&form(), "title", None), Ok(None));
+        assert_eq!(validate(&form(), "title", None, Utc::now()), Ok(None));
         let invalid = PostForm {
             title: "a".repeat(256),
             preview: "é".repeat(513),
             body: "a".repeat(65_536),
             ..PostForm::default()
         };
-        let errors = validate(&invalid, "bad/slug", None)
+        let errors = validate(&invalid, "bad/slug", None, Utc::now())
             .err()
             .unwrap_or_default();
         assert!(errors.title.is_some() && errors.slug.is_some());
         assert!(errors.preview.is_some() && errors.body.is_some());
 
-        let errors = validate(&PostForm::default(), "", None)
+        let errors = validate(&PostForm::default(), "", None, Utc::now())
             .err()
             .unwrap_or_default();
         assert!(errors.title.is_some() && errors.body.is_some() && errors.slug.is_none());

@@ -90,7 +90,10 @@ pub async fn edit_profile(
         .zip(links)
         .map(|(order, link): (usize, AuthorLink)| LinkRow {
             order: order.to_string(),
-            icon: link.icon,
+            // Unknown services already show the website icon. An unselected row would be removed.
+            icon: icon::by_key(&link.icon)
+                .map_or("website", |icon| icon.key)
+                .to_owned(),
             url: link.url.unwrap_or_default(),
             label: link.label.unwrap_or_default(),
         })
@@ -197,7 +200,7 @@ fn link_rows(form: &ProfileForm) -> Vec<LinkRow> {
 
 /// Check every row. Rows with their icon cleared are removed.
 fn validate_links(rows: &[LinkRow], errors: &mut Vec<String>) -> Vec<AuthorLink> {
-    if rows.len() > MAX_LINKS {
+    if rows.iter().filter(|row| !row.icon.is_empty()).count() > MAX_LINKS {
         errors.push(format!("Add at most {MAX_LINKS} links."));
         return Vec::new();
     }
@@ -245,7 +248,6 @@ async fn render_profile(
     errors: Vec<String>,
     saved: bool,
 ) -> Result<Response, PageError> {
-    links.truncate(MAX_LINKS);
     for (number, row) in (1..).zip(&mut links) {
         row.order = i32::to_string(&number);
     }
@@ -321,6 +323,11 @@ mod tests {
             ]),
             (3, 0)
         );
+        let mut rows = vec![row("1", "website", "https://example.com", ""); MAX_LINKS];
+        rows.push(row("1", "", "https://removed.example", ""));
+        assert_eq!(check(&rows), (MAX_LINKS, 0));
+        rows.push(row("1", "website", "https://example.com", ""));
+        assert_eq!(check(&rows), (0, 1));
         for invalid in [
             row("1", "myspace", "https://example.com", ""),
             row("1", "website", "", ""),

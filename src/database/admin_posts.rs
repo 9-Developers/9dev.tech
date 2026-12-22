@@ -70,6 +70,8 @@ pub struct PostFields<'a> {
     pub published_at: Option<DateTime<Utc>>,
     /// Unknown tags are ignored.
     pub tag_ids: &'a [i64],
+    /// When the change was made. Not stored for new posts.
+    pub saved_at: DateTime<Utc>,
 }
 
 /// Count posts, optionally with one status.
@@ -200,7 +202,7 @@ pub async fn update_post(
              previously_published_at = CASE
                  WHEN $8::TIMESTAMPTZ IS NULL THEN COALESCE(published_at, previously_published_at)
              END,
-             updated_at = CLOCK_TIMESTAMP(), updated_by = $2
+             updated_at = $9, updated_by = $2
          WHERE id = $1 AND updated_at IS NOT DISTINCT FROM $3",
         id,
         admin_id,
@@ -210,6 +212,7 @@ pub async fn update_post(
         post.body,
         post.preview,
         post.published_at,
+        post.saved_at,
     )
     .execute(&mut *transaction)
     .await?
@@ -259,19 +262,27 @@ pub async fn unpublish_post(pool: &PgPool, id: i64, admin_id: i64) -> Result<Opt
     .await?)
 }
 
-/// Restore the date an unpublished post had. Returns its title, or `None` if there is no such post.
+/// Restore the date an unpublished post had. Returns its title, or `None` if there is no such post
+/// or it changed since `version`, its `updated_at` when the admin loaded it.
 ///
 /// # Errors
 /// Returns [`crate::Error::Database`] if the query fails.
-pub async fn republish_post(pool: &PgPool, id: i64, admin_id: i64) -> Result<Option<String>> {
+pub async fn republish_post(
+    pool: &PgPool,
+    id: i64,
+    admin_id: i64,
+    version: Option<DateTime<Utc>>,
+) -> Result<Option<String>> {
     Ok(query_scalar!(
         "UPDATE posts
          SET published_at = previously_published_at, previously_published_at = NULL,
              updated_at = CLOCK_TIMESTAMP(), updated_by = $2
          WHERE id = $1 AND published_at IS NULL AND previously_published_at IS NOT NULL
+             AND updated_at IS NOT DISTINCT FROM $3
          RETURNING title",
         id,
         admin_id,
+        version,
     )
     .fetch_optional(pool)
     .await?)
