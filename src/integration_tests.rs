@@ -1,25 +1,45 @@
 //! Route tests against isolated `PostgreSQL` databases.
 
+use std::sync::Arc;
+
 use axum::{
+    Router,
     body::{Body, to_bytes},
     http::{Request, StatusCode, header},
 };
 use sqlx::PgPool;
 use tower::ServiceExt;
 
-use crate::{AppState, routes};
+use crate::{
+    AppState,
+    auth::{AuthConfig, AuthSecurity},
+    login_csrf, routes,
+};
 
-type TestResult = Result<(), Box<dyn std::error::Error>>;
+pub type TestResult = Result<(), Box<dyn std::error::Error>>;
+
+/// The app as one server would run it. Apps with the same pool act as replicas.
+pub async fn app(pool: &PgPool) -> crate::Result<Router> {
+    Ok(routes(AppState {
+        db_pool: pool.clone(),
+        auth_security: Arc::new(AuthSecurity::new(AuthConfig::for_tests())),
+        login_csrf_key: login_csrf::load_key(pool).await?,
+        allowed_origins: vec!["http://localhost".to_owned()],
+    }))
+}
 
 async fn get(
     pool: &PgPool,
     path: &str,
 ) -> Result<(StatusCode, String), Box<dyn std::error::Error>> {
-    let response = routes(AppState {
-        db_pool: pool.clone(),
-    })
-    .oneshot(Request::get(path).body(Body::empty())?)
-    .await?;
+    let response = app(pool)
+        .await?
+        .oneshot(Request::get(path).body(Body::empty())?)
+        .await?;
+    assert!(
+        !response.headers().contains_key(header::SET_COOKIE),
+        "public pages set no cookies: {path}"
+    );
     assert!(
         response
             .headers()
@@ -101,7 +121,8 @@ async fn every_page_renders_without_content(pool: PgPool) -> TestResult {
 
 #[sqlx::test]
 async fn trailing_slashes_redirect(pool: PgPool) -> TestResult {
-    let response = routes(AppState { db_pool: pool })
+    let response = app(&pool)
+        .await?
         .oneshot(Request::get("/blog/?page=2").body(Body::empty())?)
         .await?;
     assert_eq!(response.status(), StatusCode::PERMANENT_REDIRECT);

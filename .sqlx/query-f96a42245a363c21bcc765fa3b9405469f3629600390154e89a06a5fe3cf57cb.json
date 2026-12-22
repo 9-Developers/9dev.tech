@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE posts\n         SET previously_published_at = published_at, published_at = NULL,\n             updated_at = CLOCK_TIMESTAMP(), updated_by = $2\n         WHERE id = $1 AND published_at IS NOT NULL\n         RETURNING title",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "title",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "posts",
+            "name": "title"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f96a42245a363c21bcc765fa3b9405469f3629600390154e89a06a5fe3cf57cb"
+}

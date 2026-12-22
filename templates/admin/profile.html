@@ -1,0 +1,82 @@
+{% extends "admin/layout.html" %}
+
+{% block admin %}
+<h1>Profile</h1>
+
+{% if saved %}<p class="notice" role="status">Saved.</p>{% endif %}
+{% if !errors.is_empty() %}
+<ul class="alert" role="alert">
+  {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<p>Your public author page is <a href="/author/{{ slug }}">/author/{{ slug }}</a>.</p>
+
+<form class="form" action="/admin/profile" method="post">
+  <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ name }}" maxlength="127" autocomplete="name" required>
+  </div>
+
+  <div class="field">
+    <label for="picture">Picture</label>
+    <select id="picture" name="picture">
+      <option value="">No picture</option>
+      {% for file in pictures %}
+      <option{% if *file == picture %} selected{% endif %}>{{ file }}</option>
+      {% endfor %}
+      {% if !picture.is_empty() && !pictures.contains(&picture.as_str()) %}
+      <option value="{{ picture }}" selected>{{ picture }} (unavailable)</option>
+      {% endif %}
+    </select>
+  </div>
+
+  <div class="editor">
+    <div class="field">
+      <label for="about">About</label>
+      <textarea id="about" name="about" rows="8" aria-describedby="about-hint"
+        hx-post="/admin/preview/about" hx-include="closest form" hx-target="#about-html" hx-swap="innerHTML" hx-trigger="input changed delay:300ms" hx-sync="this:queue last">{{ about }}</textarea>
+      <p class="hint" id="about-hint">Markdown.</p>
+    </div>
+    <section class="rendered" aria-label="Rendered about text">
+      <div class="prose-content" id="about-html">{{ about_html|safe }}</div>
+    </section>
+  </div>
+
+  <fieldset>
+    <legend>Links</legend>
+    <p class="hint">Links are shown in order. To remove one, set its service to "None". Save to get more blank rows.</p>
+    {% for link in links %}
+    <div class="link-row">
+      <div class="field">
+        <label for="link-order-{{ loop.index }}">Order</label>
+        <input id="link-order-{{ loop.index }}" name="link_order" type="number" min="0" max="999" value="{{ link.order }}">
+      </div>
+      <div class="field">
+        <label for="link-icon-{{ loop.index }}">Service</label>
+        <select id="link-icon-{{ loop.index }}" name="link_icon">
+          <option value="">None</option>
+          {% for icon in icons %}
+          <option value="{{ icon.key }}"{% if icon.key == link.icon %} selected{% endif %}>{{ icon.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="link-url-{{ loop.index }}">URL</label>
+        <input id="link-url-{{ loop.index }}" name="link_url" value="{{ link.url }}" maxlength="2048" autocapitalize="none" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="link-label-{{ loop.index }}">Label (optional)</label>
+        <input id="link-label-{{ loop.index }}" name="link_label" value="{{ link.label }}" maxlength="255">
+      </div>
+    </div>
+    {% endfor %}
+  </fieldset>
+
+  <div class="actions">
+    <button class="button button-primary" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

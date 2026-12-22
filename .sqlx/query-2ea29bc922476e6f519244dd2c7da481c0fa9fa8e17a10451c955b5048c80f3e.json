@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE posts\n         SET title = $4, slug = $5, body = $6, preview = $7, published_at = $8,\n             previously_published_at = CASE\n                 WHEN $8::TIMESTAMPTZ IS NULL THEN COALESCE(published_at, previously_published_at)\n             END,\n             updated_at = CLOCK_TIMESTAMP(), updated_by = $2\n         WHERE id = $1 AND updated_at IS NOT DISTINCT FROM $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Timestamptz",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2ea29bc922476e6f519244dd2c7da481c0fa9fa8e17a10451c955b5048c80f3e"
+}

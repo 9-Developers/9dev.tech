@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO authors (name, slug, about) VALUES ($1, $2, '') ON CONFLICT (slug) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "60a5d2cd02cdc1925967801925c398c0985c9e76c03b13954193e2c5801c1766"
+}

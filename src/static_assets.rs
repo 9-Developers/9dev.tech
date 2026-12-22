@@ -4,6 +4,8 @@ use axum::Router;
 use include_dir::{Dir, File, include_dir};
 use nine_dev_site_lib::{catalog::SiteCatalog, serving};
 
+/// Author pictures, relative to `public/`.
+pub const PROFILE_PICTURES: &str = "images/profile";
 static PUBLIC: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/public");
 pub static CATALOG: SiteCatalog = include!(concat!(env!("OUT_DIR"), "/public_assets.rs"));
 
@@ -21,6 +23,16 @@ pub fn static_url(source: &str) -> &'static str {
 /// Like [`static_url`], for file names that come from the database.
 pub fn find_url(source: &str) -> Option<&'static str> {
     CATALOG.by_source(source).map(|entry| entry.url)
+}
+
+/// File names that an author's picture can use.
+pub fn profile_pictures() -> impl Iterator<Item = &'static str> {
+    PUBLIC
+        .get_dir(PROFILE_PICTURES)
+        .into_iter()
+        .flat_map(Dir::files)
+        .filter_map(|file| file.path().file_name()?.to_str())
+        .filter(|name| find_url(&format!("{PROFILE_PICTURES}/{name}")).is_some())
 }
 
 #[cfg(test)]

@@ -1,0 +1,122 @@
+{% extends "admin/layout.html" %}
+
+{% block admin %}
+<h1>{{ title }}</h1>
+
+{% if saved %}<p class="notice" role="status">Saved.</p>{% endif %}
+{% if let Some(message) = errors.form %}<p class="alert" role="alert">{{ message }}</p>{% endif %}
+
+<dl class="metadata">
+  <dt>Authors:</dt>
+  {% if let Some(post) = post %}
+  <dd>{{ post.authors }}</dd>
+  <dt>Status:</dt>
+  <dd><span class="status status-{{ post.status }}">{{ post.status|capitalize }}</span>{% if post.status == "published" %} <a href="/blog/{{ post.slug }}">View post</a>{% endif %}</dd>
+  {% if let Some(edit) = post.edited %}
+  <dt>Last edited:</dt>
+  <dd><time datetime="{{ edit.at.machine }}">{{ edit.at.human }}</time> by {{ edit.by }}</dd>
+  {% endif %}
+  {% else %}
+  <dd>You ({{ admin.username }})</dd>
+  {% endif %}
+</dl>
+
+<form class="form" action="/admin/posts{% if let Some(post) = post %}/{{ post.id }}{% endif %}" method="post">
+  <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+  <input type="hidden" name="version" value="{{ form.version }}">
+
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ form.title }}" maxlength="255" required{% if errors.title.is_some() %} aria-invalid="true" aria-describedby="title-error"{% endif %}>
+    {% if let Some(message) = errors.title %}<p class="field-error" id="title-error">{{ message }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="slug">Slug</label>
+    <input id="slug" name="slug" value="{{ form.slug }}" maxlength="255" autocapitalize="none" spellcheck="false" aria-describedby="slug-hint{% if errors.slug.is_some() %} slug-error{% endif %}"{% if errors.slug.is_some() %} aria-invalid="true"{% endif %}>
+    <p class="hint" id="slug-hint">The post's address after /blog/. Leave blank to use the title.</p>
+    {% if let Some(message) = errors.slug %}<p class="field-error" id="slug-error">{{ message }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="published-at">Publish date (UTC)</label>
+    <input id="published-at" name="published_at" type="datetime-local" value="{{ form.published_at }}" aria-describedby="published-at-hint{% if errors.published_at.is_some() %} published-at-error{% endif %}"{% if errors.published_at.is_some() %} aria-invalid="true"{% endif %}>
+    <p class="hint" id="published-at-hint">Leave blank for a draft. A future date schedules the post.</p>
+    {% if let Some(message) = errors.published_at %}<p class="field-error" id="published-at-error">{{ message }}</p>{% endif %}
+  </div>
+
+  <div class="editor">
+    <div class="field">
+      <label for="preview">Preview</label>
+      <textarea id="preview" name="preview" rows="4" aria-describedby="preview-hint{% if errors.preview.is_some() %} preview-error{% endif %}"{% if errors.preview.is_some() %} aria-invalid="true"{% endif %}
+        hx-post="/admin/preview/preview" hx-include="closest form" hx-target="#preview-html" hx-swap="innerHTML" hx-trigger="input changed delay:300ms" hx-sync="this:queue last">{{ form.preview }}</textarea>
+      <p class="hint" id="preview-hint">Markdown shown in post lists, up to 512 characters.</p>
+      {% if let Some(message) = errors.preview %}<p class="field-error" id="preview-error">{{ message }}</p>{% endif %}
+    </div>
+    <section class="rendered" aria-label="Rendered preview">
+      <div class="prose-content" id="preview-html">{{ preview_html|safe }}</div>
+    </section>
+  </div>
+
+  <div class="editor">
+    <div class="field">
+      <label for="body">Body</label>
+      <textarea id="body" name="body" rows="20" required aria-describedby="body-hint{% if errors.body.is_some() %} body-error{% endif %}"{% if errors.body.is_some() %} aria-invalid="true"{% endif %}
+        hx-post="/admin/preview/body" hx-include="closest form" hx-target="#body-html" hx-swap="innerHTML" hx-trigger="input changed delay:300ms" hx-sync="this:queue last">{{ form.body }}</textarea>
+      <p class="hint" id="body-hint">Markdown.</p>
+      {% if let Some(message) = errors.body %}<p class="field-error" id="body-error">{{ message }}</p>{% endif %}
+    </div>
+    <section class="rendered" aria-label="Rendered body">
+      <div class="prose-content" id="body-html">{{ body_html|safe }}</div>
+    </section>
+  </div>
+
+  <fieldset>
+    <legend>Tags</legend>
+    <div class="choices">
+      {% for tag in tags %}
+      <label><input type="checkbox" name="tag_ids" value="{{ tag.id }}"{% if form.tag_ids.contains(&tag.id) %} checked{% endif %}> {{ tag.name }}</label>
+      {% else %}
+      <p>There are no tags yet. <a href="/admin/tags">Add one</a>.</p>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button class="button button-primary" type="submit">Save</button>
+    {% if let Some(post) = post %}{% if post.status != "published" %}
+    <button class="button" type="submit" name="publish_now" value="1">Save and publish now</button>
+    {% endif %}{% else %}
+    <button class="button" type="submit" name="publish_now" value="1">Save and publish now</button>
+    {% endif %}
+  </div>
+</form>
+
+{% if let Some(post) = post %}
+<section class="danger">
+  <h2>Visibility</h2>
+  {% if post.status != "draft" %}
+  <p>Unpublishing hides the post immediately. You can undo it. Unsaved changes above are lost.</p>
+  <form action="/admin/posts/{{ post.id }}/unpublish" method="post">
+    <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <button class="button" type="submit">Unpublish</button>
+  </form>
+  {% else if let Some(date) = post.unpublished_from %}
+  <p>This post was unpublished. Its publish date was <time datetime="{{ date.machine }}">{{ date.human }}</time>.</p>
+  <form action="/admin/posts/{{ post.id }}/republish" method="post">
+    <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <button class="button" type="submit">Restore publish date</button>
+  </form>
+  {% endif %}
+
+  <details>
+    <summary class="button">Delete post</summary>
+    <form action="/admin/posts/{{ post.id }}/delete" method="post">
+      <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+      <p>This permanently deletes the post and cannot be undone.</p>
+      <button class="button button-danger" type="submit">Delete permanently</button>
+    </form>
+  </details>
+</section>
+{% endif %}
+{% endblock %}

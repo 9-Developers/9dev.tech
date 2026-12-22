@@ -269,6 +269,155 @@
   .tags {
     @apply flex flex-wrap items-center justify-center gap-2;
   }
+
+  /* Forms */
+
+  .button {
+    @apply cursor-pointer;
+  }
+
+  .button-primary {
+    @apply bg-ctp-sky/30 font-semibold hover:bg-ctp-sky/50;
+  }
+
+  .button-danger {
+    @apply bg-ctp-red/30 font-semibold hover:bg-ctp-red/50;
+  }
+
+  .form {
+    @apply mb-8 flex flex-col gap-6;
+  }
+
+  .field {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .field label,
+  fieldset legend {
+    @apply font-semibold;
+  }
+
+  .field :is(input, select, textarea) {
+    @apply min-h-11 w-full rounded-lg border border-ctp-overlay1 bg-ctp-mantle px-3 py-2;
+  }
+
+  .field textarea {
+    @apply font-mono text-sm;
+  }
+
+  .field [aria-invalid="true"] {
+    @apply border-ctp-red;
+  }
+
+  .field-error {
+    @apply mb-0 font-semibold text-ctp-red;
+  }
+
+  .hint {
+    @apply mb-0 text-sm text-ctp-subtext0;
+  }
+
+  .alert,
+  .notice {
+    @apply mb-6 rounded-lg border-l-4 bg-ctp-surface0 px-4 py-3;
+  }
+
+  .alert {
+    @apply border-ctp-red;
+  }
+
+  .notice {
+    @apply border-ctp-green;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .login {
+    @apply mx-auto w-full max-w-md;
+  }
+
+  /* Admin */
+
+  .admin-nav,
+  .filters,
+  .pagination {
+    @apply mb-6 flex flex-wrap items-center gap-2;
+  }
+
+  :is(.admin-nav, .filters) > a {
+    @apply rounded-lg px-3 py-2 no-underline hover:bg-ctp-sky/20;
+  }
+
+  :is(.admin-nav, .filters) > [aria-current="page"] {
+    @apply bg-ctp-sky/20 font-semibold;
+  }
+
+  .admin-nav form {
+    @apply flex flex-wrap items-center gap-3 text-sm sm:ml-auto;
+  }
+
+  .admin-heading {
+    @apply flex flex-wrap items-center justify-between gap-x-4;
+  }
+
+  .admin-heading > .button {
+    @apply mb-6;
+  }
+
+  .admin-list {
+    @apply mb-8 flex flex-col gap-4;
+  }
+
+  .status {
+    @apply rounded-lg border px-2 text-sm font-semibold;
+  }
+
+  .status-draft {
+    @apply border-ctp-overlay1;
+  }
+
+  .status-published {
+    @apply border-ctp-green;
+  }
+
+  .status-scheduled {
+    @apply border-ctp-yellow;
+  }
+
+  .editor {
+    @apply grid gap-4 lg:grid-cols-2;
+  }
+
+  .rendered {
+    @apply min-w-0 rounded-lg border border-dashed border-ctp-overlay1 p-4 lg:mt-7;
+  }
+
+  .choices {
+    @apply mt-2 flex flex-wrap gap-x-6 gap-y-3;
+  }
+
+  .tag-form {
+    @apply mb-4 grid items-end gap-4 sm:grid-cols-[1fr_1fr_auto];
+  }
+
+  .link-row {
+    @apply mt-4 grid gap-x-4 gap-y-2 border-b border-ctp-surface1 pb-4 sm:grid-cols-[5rem_1fr_1fr];
+    @apply lg:grid-cols-[5rem_10rem_2fr_1fr];
+  }
+
+  .danger {
+    @apply border-t border-ctp-sky pt-6;
+  }
+
+  details > form {
+    @apply mt-4;
+  }
+
+  details[open] > summary {
+    @apply bg-ctp-surface2;
+  }
 }
 
 @layer theme {

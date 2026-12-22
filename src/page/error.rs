@@ -7,7 +7,7 @@ use axum::{
 };
 use tracing::error;
 
-use crate::Error;
+use crate::{AppState, Error};
 
 #[derive(Template)]
 #[template(path = "error.html")]
@@ -21,6 +21,7 @@ struct ErrorPage {
 /// HTTP error that renders as a site-styled page.
 #[derive(Debug)]
 pub enum PageError {
+    Forbidden,
     NotFound,
     Internal,
 }
@@ -28,6 +29,20 @@ pub enum PageError {
 impl From<Error> for PageError {
     fn from(error: Error) -> Self {
         error!(%error, "request failed");
+        Self::Internal
+    }
+}
+
+impl From<tower_sessions::session::Error> for PageError {
+    fn from(error: tower_sessions::session::Error) -> Self {
+        error!(%error, "session failed");
+        Self::Internal
+    }
+}
+
+impl From<axum_login::Error<AppState>> for PageError {
+    fn from(error: axum_login::Error<AppState>) -> Self {
+        error!(%error, "authentication failed");
         Self::Internal
     }
 }
@@ -42,6 +57,11 @@ impl From<askama::Error> for PageError {
 impl IntoResponse for PageError {
     fn into_response(self) -> Response {
         let (status, title, message) = match self {
+            Self::Forbidden => (
+                StatusCode::FORBIDDEN,
+                "Request rejected",
+                "Your session changed after you opened this page. Reload it and try again.",
+            ),
             Self::NotFound => (
                 StatusCode::NOT_FOUND,
                 "Page not found",

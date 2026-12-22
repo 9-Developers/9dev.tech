@@ -9,7 +9,8 @@ use super::{PageError, PageResult, Slug, render, render_markdown};
 use crate::{
     AppState,
     database::{AuthorLink, get_author, list_author_links},
-    icon, static_assets,
+    icon,
+    static_assets::{self, PROFILE_PICTURES},
 };
 
 #[derive(Template)]
@@ -59,7 +60,7 @@ pub async fn author(State(state): State<AppState>, Slug(slug): Slug) -> PageResu
         title: author.name,
         picture: author
             .picture
-            .and_then(|file| static_assets::find_url(&format!("images/profile/{file}"))),
+            .and_then(|file| static_assets::find_url(&format!("{PROFILE_PICTURES}/{file}"))),
         about: render_markdown(&author.about),
         links: links.into_iter().map(Into::into).collect(),
     })

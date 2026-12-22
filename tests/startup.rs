@@ -41,7 +41,32 @@ fn invalid_configuration_fails_before_connecting() -> io::Result<()> {
             ],
             "DATABASE_MAX_CONNECTIONS must be a positive integer",
         ),
-        (&["unknown"], &[], "usage: nine-dev-tech [migrate]"),
+        (
+            &["unknown"],
+            &[],
+            "usage: nine-dev-tech [migrate | admin create <username>]",
+        ),
+        (
+            &["admin", "create", "name"],
+            &[],
+            "DATABASE_URL is required",
+        ),
+        (
+            &[],
+            &[
+                ("DATABASE_URL", "postgres://localhost/db"),
+                ("CSRF_ALLOWED_ORIGINS", "https://9dev.tech/"),
+            ],
+            "CSRF_ALLOWED_ORIGINS must be",
+        ),
+        (
+            &[],
+            &[
+                ("DATABASE_URL", "postgres://localhost/db"),
+                ("AUTH_CLIENT_IP_MODE", "unknown"),
+            ],
+            "AUTH_CLIENT_IP_MODE",
+        ),
     ] {
         let stderr = stderr(args, env)?;
         assert!(stderr.contains(message), "{stderr}");

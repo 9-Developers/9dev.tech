@@ -27,17 +27,38 @@ cargo run
 
 Open <http://localhost:8080>.
 
+## Managing the site
+
+Every admin is an author. Create an admin account from an interactive terminal:
+
+```sh
+cargo run -- admin create <username>
+```
+
+The author page address comes from the username. If that author already exists, the
+new admin takes over the existing profile. Sign in at `/login` to write posts, manage
+tags, and edit your profile.
+
+Any admin can edit, unpublish, or delete any post, but posts keep their original
+authors.
+
 ## Configuration
 
 Set these in the environment or in `.env`. Exported variables take precedence.
 
 | Variable                   | Default   | Purpose                              |
 | -------------------------- | --------- | ------------------------------------ |
+| `AUTH_CLIENT_IP_MODE`      | `direct`  | How login limits identify clients: `direct`, `railway`, or `trusted-proxy` |
+| `AUTH_TRUSTED_PROXY_CIDRS` | None      | Comma-separated proxy networks for `trusted-proxy` |
+| `CSRF_ALLOWED_ORIGINS`     | None      | Comma-separated origins that can submit admin forms, such as `https://9dev.tech`. Set this in production. |
 | `DATABASE_URL`             | Required  | PostgreSQL connection URL            |
 | `DATABASE_MAX_CONNECTIONS` | `5`       | Connection pool size                 |
 | `HOST`                     | `0.0.0.0` | Listen address                       |
 | `PORT`                     | `8080`    | Listen port                          |
 | `RUST_LOG`                 | `info`    | Log filter                           |
+
+Release builds require HTTPS for the login cookie. Set `AUTH_CLIENT_IP_MODE` to match
+your proxy, or all visitors share one login limit.
 
 Run `nine-dev-tech migrate` before starting a new version. The server refuses to
 start when its migrations are missing or do not match the executable. `/health` reports

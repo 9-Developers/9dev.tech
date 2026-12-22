@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="admin-nav" aria-label="Admin">
+  <a href="/admin/posts"{% if title == "Posts" %} aria-current="page"{% endif %}>Posts</a>
+  <a href="/admin/tags"{% if title == "Tags" %} aria-current="page"{% endif %}>Tags</a>
+  <a href="/admin/profile"{% if title == "Profile" %} aria-current="page"{% endif %}>Profile</a>
+  <form action="/admin/logout" method="post">
+    <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+    <span>Signed in as {{ admin.username }}</span>
+    <button class="button" type="submit">Sign out</button>
+  </form>
+</nav>
+
+{% block admin %}{% endblock %}
+{% endblock %}

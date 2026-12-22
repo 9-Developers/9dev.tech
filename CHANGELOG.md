@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Admin for writing posts, managing tags, and editing author profiles
+- `admin create` command for admin accounts
 - Posts with several authors, shown in byline order
 - Ordered author links
 - Open-source licenses page

@@ -1,0 +1,55 @@
+{% extends "admin/layout.html" %}
+
+{% block admin %}
+<h1>Tags</h1>
+
+{% if let Some(message) = error %}<p class="alert" role="alert">{{ message }}</p>{% endif %}
+
+<h2>Add a tag</h2>
+
+<form class="tag-form" action="/admin/tags" method="post">
+  <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+  <div class="field">
+    <label for="new-name">Name</label>
+    <input id="new-name" name="name" value="{{ new_name }}" maxlength="127" required>
+  </div>
+  <div class="field">
+    <label for="new-slug">Slug (optional)</label>
+    <input id="new-slug" name="slug" value="{{ new_slug }}" maxlength="127" autocapitalize="none" spellcheck="false">
+  </div>
+  <button class="button button-primary" type="submit">Add tag</button>
+</form>
+
+<h2>Existing tags</h2>
+
+{% if tags.is_empty() %}
+<p>Nothing here...</p>
+{% else %}
+<ul class="admin-list">
+  {% for tag in tags %}
+  <li class="content-cell">
+    <form class="tag-form" action="/admin/tags/{{ tag.id }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+      <div class="field">
+        <label for="name-{{ tag.id }}">Name</label>
+        <input id="name-{{ tag.id }}" name="name" value="{{ tag.name }}" maxlength="127" required>
+      </div>
+      <div class="field">
+        <label for="slug-{{ tag.id }}">Slug</label>
+        <input id="slug-{{ tag.id }}" name="slug" value="{{ tag.slug }}" maxlength="127" autocapitalize="none" spellcheck="false">
+      </div>
+      <button class="button" type="submit" aria-label="Save {{ tag.name }}">Save</button>
+    </form>
+    <details>
+      <summary class="button" aria-label="Delete {{ tag.name }}">Delete</summary>
+      <form action="/admin/tags/{{ tag.id }}/delete" method="post">
+        <input type="hidden" name="csrf_token" value="{{ admin.csrf_token }}">
+        <p>This removes the tag from {{ tag.count }} post{{ tag.count|pluralize }}.</p>
+        <button class="button button-danger" type="submit">Delete tag</button>
+      </form>
+    </details>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

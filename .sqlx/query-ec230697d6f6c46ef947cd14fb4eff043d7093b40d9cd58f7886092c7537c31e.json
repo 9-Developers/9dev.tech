@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\" FROM posts\n           WHERE $1::TEXT IS NULL OR $1 = CASE\n               WHEN published_at IS NULL THEN 'draft'\n               WHEN published_at > NOW() THEN 'scheduled'\n               ELSE 'published'\n           END",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ec230697d6f6c46ef947cd14fb4eff043d7093b40d9cd58f7886092c7537c31e"
+}

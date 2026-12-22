@@ -15,7 +15,7 @@ macro_rules! icons {
     };
 }
 
-static ICONS: &[Icon] = icons! {
+pub static ICONS: &[Icon] = icons! {
     "anilist", "AniList", ANILIST;
     "bluesky", "Bluesky", BLUESKY;
     "discord", "Discord", DISCORD;

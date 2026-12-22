@@ -6,12 +6,13 @@ use axum::{
     http::request::Parts,
     response::Html,
 };
-use chrono::{DateTime, SecondsFormat, Utc};
+use chrono::{DateTime, SecondsFormat, TimeDelta, Utc};
 use pulldown_cmark::{Parser, html};
 use serde::Deserialize;
 
 use crate::database::{Post, Reference};
 
+pub use admin::*;
 pub use author::*;
 pub use blog::*;
 pub use error::*;
@@ -19,12 +20,14 @@ pub use home::*;
 pub use project::*;
 pub use tag::*;
 
+mod admin;
 mod author;
 mod blog;
 mod error;
 mod home;
 mod project;
 mod tag;
+pub mod validation;
 
 const PAGE_SIZE: i64 = 8;
 
@@ -127,7 +130,8 @@ impl From<Post> for PostView {
             published: post.published_at.into(),
             updated: post
                 .updated_at
-                .filter(|updated| *updated != post.published_at)
+                // Ignore edits to a draft, including the one that published it.
+                .filter(|updated| *updated - post.published_at >= TimeDelta::minutes(1))
                 .map(Into::into),
             authors: post.authors,
             tags: post.tags,

@@ -1,0 +1,47 @@
+{% extends "admin/layout.html" %}
+
+{% block admin %}
+<div class="admin-heading">
+  <h1>Posts</h1>
+  <a class="button button-primary" href="/admin/posts/new">New post</a>
+</div>
+
+<nav class="filters" aria-label="Status">
+  <a href="/admin/posts"{% if status.is_empty() %} aria-current="page"{% endif %}>All</a>
+  <a href="/admin/posts?status=published"{% if status == "published" %} aria-current="page"{% endif %}>Published</a>
+  <a href="/admin/posts?status=scheduled"{% if status == "scheduled" %} aria-current="page"{% endif %}>Scheduled</a>
+  <a href="/admin/posts?status=draft"{% if status == "draft" %} aria-current="page"{% endif %}>Drafts</a>
+</nav>
+
+{% if posts.is_empty() %}
+<p>Nothing here...</p>
+{% else %}
+<ul class="admin-list">
+  {% for post in posts %}
+  <li class="content-cell">
+    <h2><a href="/admin/posts/{{ post.id }}/edit">{{ post.title }}</a> <span class="status status-{{ post.status }}">{{ post.status|capitalize }}</span></h2>
+    <dl class="metadata">
+      <dt>Authors:</dt>
+      <dd>{{ post.authors }}</dd>
+      {% if let Some(date) = post.published %}
+      <dt>{% if post.status == "scheduled" %}Publishes on:{% else %}Published on:{% endif %}</dt>
+      <dd><time datetime="{{ date.machine }}">{{ date.human }}</time></dd>
+      {% endif %}
+      {% if let Some(edit) = post.edited %}
+      <dt>Last edited:</dt>
+      <dd><time datetime="{{ edit.at.machine }}">{{ edit.at.human }}</time> by {{ edit.by }}</dd>
+      {% endif %}
+    </dl>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if pagination.total > 1 %}
+<nav class="pagination" aria-label="Pages">
+  {% if pagination.current > 1 %}<a class="button" href="{{ pagination.path }}?status={{ status }}&amp;page={{ pagination.current - 1 }}">Newer posts</a>{% endif %}
+  <span>Page {{ pagination.current }} of {{ pagination.total }}</span>
+  {% if pagination.current < pagination.total %}<a class="button" href="{{ pagination.path }}?status={{ status }}&amp;page={{ pagination.current + 1 }}">Older posts</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

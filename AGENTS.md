@@ -10,6 +10,7 @@ PostgreSQL. `../ixirsii.tech` is the reference for shared conventions.
 | `docker compose up -d --wait postgres` | Start local PostgreSQL 18 on `127.0.0.1:55433` |
 | `cargo run -- migrate` | Apply embedded migrations |
 | `docker compose run --rm seed` | Add development fixtures (rerunnable) |
+| `cargo run -- admin create <username>` | Create an admin and their author profile; needs a terminal |
 | `cargo run` | Run the site |
 | `cargo fmt --all -- --check` | Check formatting |
 | `cargo clippy --locked --all-targets -- -D warnings` | Lint |
@@ -28,6 +29,10 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 - `src/page/`: route handlers. Pages extend `templates/base.html`; `section` selects the active
   navigation link.
 - `src/page/project.rs`: project data. A project's image is `public/images/project/<slug>.webp`.
+- `src/page/admin/`: admin pages, in templates under `templates/admin/`. `admin_routes` in `src/main.rs`
+  applies login, session, and origin checks; put new admin routes before its `require_admin` layer.
+- `src/auth.rs`, `src/session.rs`, `src/csrf.rs`, `src/login_csrf.rs`: login limits, sessions, and form
+  tokens, ported from `ixirsii.tech`. Port security fixes between the two.
 - `src/database/`: SQLx checked queries. `schema.rs` verifies at startup that this release's migrations
   are applied and unchanged, and accepts newer ones.
 - `src/icon.rs`: icon keys that `author_links.icon` accepts. Unknown keys show the website icon.
@@ -41,6 +46,14 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 - Only posts with `published_at` in the past are public. Every public query must apply this.
 - `post_authors.position` is byline order and `author_links.position` is display order. Authors with
   posts cannot be deleted.
+- Each admin has exactly one author. The server sets a new post's author to the signed-in admin; never
+  take an author from a form. Editing never changes `post_authors`.
+- Any admin can change any post, but only their own profile.
+- Every change to a post sets `updated_at` and `updated_by`. `updated_at` is also the version that
+  detects conflicting edits. Show `updated_by` only in the admin.
+- Unpublishing moves `published_at` to `previously_published_at` so that it can be restored.
+- Log unpublishing, republishing, and deletion to `AUDIT_TARGET` with the admin and post title.
+- Every admin form that changes data must check its CSRF token in the handler.
 - `authors.picture` is a file name under `public/images/profile/`.
 - Render Markdown through `render_markdown`, which sanitizes it. Never mark other database text
   `|safe`.
