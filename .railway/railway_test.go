@@ -9,7 +9,7 @@ import (
 func TestEnvironments(t *testing.T) {
 	for environment, want := range map[string]struct{ branch, origins string }{
 		"staging":    {"main", "https://beta.9dev.tech"},
-		"production": {"production", "https://9dev.tech,https://9devtech-production.up.railway.app"},
+		"production": {"production", "https://9dev.tech"},
 	} {
 		t.Run(environment, func(t *testing.T) {
 			project := Railway(railway.Context{Environment: environment})

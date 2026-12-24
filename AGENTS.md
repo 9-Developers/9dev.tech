@@ -38,8 +38,7 @@ that live query checks need. New or changed queries fail to compile until `.sqlx
 - `src/icon.rs`: icon keys that `author_links.icon` accepts. Unknown keys show the website icon.
 - `build.rs`: generates fonts and Catppuccin aliases, compiles CSS, and registers public files.
   Register new files there; a test fails for unregistered ones.
-- `nine_dev_site_lib`: palette, theme switcher, icons, HTMX, security headers, and telemetry. It is
-  pinned to a Git commit until a release includes the Forgejo icon.
+- `nine_dev_site_lib`: palette, theme switcher, icons, HTMX, security headers, and telemetry.
 
 ## Content rules
 
@@ -74,17 +73,12 @@ longer be rolled back to.
 Forgejo runs `build.yml` on `rust/freebsd/amd64` with PostgreSQL, and `security.yml`. These checks do
 not gate Railway deployments.
 
-Railway builds the GitHub mirror with Railpack; `railpack.json` installs the Tailwind CLI. The build
-also downloads `nine_dev_site_lib` from `git.9dev.tech`, so it fails while Forgejo is not publicly
-reachable.
+Railway builds the GitHub mirror with Railpack; `railpack.json` installs the Tailwind CLI.
 
 | Environment | Branch | Domain |
 | --- | --- | --- |
 | `staging` | `main` | `beta.9dev.tech` |
-| `production` | `production` | `9devtech-production.up.railway.app` until the cutover, then `9dev.tech` |
-
-The cutover is tracked in 9DEV-153. Until then, `9dev.tech` serves the last Next.js deployment on
-Vercel; its builds are turned off.
+| `production` | `production` | `9dev.tech` |
 
 Railway deploys even when Forgejo's checks fail, so move `production` only to a commit on `main` that
 passed them.

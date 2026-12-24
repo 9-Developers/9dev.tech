@@ -31,8 +31,7 @@ inquire = { version = "0.9.5", default-features = false, features = [
   "crossterm",
 ] }
 ipnet = "2.11"
-# Unreleased: 0.12.1 on crates.io lacks the Forgejo icon.
-nine_dev_site_lib = { git = "https://git.9dev.tech/9-Developers/9dev-site-lib.git", rev = "c69cf36ec27bf30d6f133ace3f4df0fb21783fae", features = [
+nine_dev_site_lib = { version = "0.13.0", features = [
   "axum",
   "htmx",
   "server",
